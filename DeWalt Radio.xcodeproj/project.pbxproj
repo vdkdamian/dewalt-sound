@@ -6,14 +6,18 @@
 	objectVersion = 90;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		CB5178D5307EDCC70060CAB4 /* DeWaltRadioKit in Frameworks */ = {isa = PBXBuildFile; productRef = CB5178D4307EDCC70060CAB4 /* DeWaltRadioKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
-		000000000000000000000120 /* Dewalt Radio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Dewalt Radio.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000120 /* DeWalt Radio.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "DeWalt Radio.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		000000000000000000000010 /* Dewalt Radio */ = {
+		000000000000000000000010 /* DeWalt Radio */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "Dewalt Radio";
+			path = "DeWalt Radio";
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -22,6 +26,7 @@
 		000000000000000130000000 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				CB5178D5307EDCC70060CAB4 /* DeWaltRadioKit in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -30,7 +35,7 @@
 		000000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
-				000000000000000000000010 /* Dewalt Radio */,
+				000000000000000000000010 /* DeWalt Radio */,
 				000000000000000000000020 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -38,7 +43,7 @@
 		000000000000000000000020 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				000000000000000000000120 /* Dewalt Radio.app */,
+				000000000000000000000120 /* DeWalt Radio.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -46,9 +51,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		000000000000000100000000 /* Dewalt Radio */ = {
+		000000000000000100000000 /* DeWalt Radio */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 000000000000000110000000 /* Build configuration list for PBXNativeTarget "Dewalt Radio" */;
+			buildConfigurationList = 000000000000000110000000 /* Build configuration list for PBXNativeTarget "DeWalt Radio" */;
 			buildPhases = (
 				000000000000000120000000 /* Sources */,
 				000000000000000130000000 /* Frameworks */,
@@ -57,11 +62,14 @@
 			buildRules = (
 			);
 			fileSystemSynchronizedGroups = (
-				000000000000000000000010 /* Dewalt Radio */,
+				000000000000000000000010 /* DeWalt Radio */,
 			);
-			name = "Dewalt Radio";
+			name = "DeWalt Radio";
+			packageProductDependencies = (
+				CB5178D4307EDCC70060CAB4 /* DeWaltRadioKit */,
+			);
 			productName = MyApp;
-			productReference = 000000000000000000000120 /* Dewalt Radio.app */;
+			productReference = 000000000000000000000120 /* DeWalt Radio.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -79,7 +87,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 000000000000000010000000 /* Build configuration list for PBXProject "Dewalt Radio" */;
+			buildConfigurationList = 000000000000000010000000 /* Build configuration list for PBXProject "DeWalt Radio" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -88,12 +96,15 @@
 			);
 			mainGroup = 000000000000000000000001;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CB5178D3307EDCC70060CAB4 /* XCLocalSwiftPackageReference "../dewalt-radio-kit" */,
+			);
 			preferredProjectObjectVersion = 90;
 			productRefGroup = 000000000000000000000020 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				000000000000000100000000 /* Dewalt Radio */,
+				000000000000000100000000 /* DeWalt Radio */,
 			);
 		};
 /* End PBXProject section */
@@ -115,7 +126,7 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		000000000000000011000000 /* Debug configuration for PBXProject "Dewalt Radio" */ = {
+		000000000000000011000000 /* Debug configuration for PBXProject "DeWalt Radio" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -185,7 +196,7 @@
 			};
 			name = Debug;
 		};
-		000000000000000012000000 /* Release configuration for PBXProject "Dewalt Radio" */ = {
+		000000000000000012000000 /* Release configuration for PBXProject "DeWalt Radio" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -247,16 +258,20 @@
 			};
 			name = Release;
 		};
-		000000000000000111000000 /* Debug configuration for PBXNativeTarget "Dewalt Radio" */ = {
+		000000000000000111000000 /* Debug configuration for PBXNativeTarget "DeWalt Radio" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "DeWalt Radio";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 10001;
 				DEVELOPMENT_TEAM = KV83W93LTV;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "DeWalt Radio";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Bluetooth is used to discover, authorize, and control your DEWALT radio.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -269,8 +284,8 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "devplaceholder.$(PROJECT_UNIQUE_VALUE:identifier).$(PRODUCT_NAME:rfc1034identifier)";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.novem.DeWaltRadio;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -285,16 +300,20 @@
 			};
 			name = Debug;
 		};
-		000000000000000112000000 /* Release configuration for PBXNativeTarget "Dewalt Radio" */ = {
+		000000000000000112000000 /* Release configuration for PBXNativeTarget "DeWalt Radio" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "DeWalt Radio";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 10001;
 				DEVELOPMENT_TEAM = KV83W93LTV;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "DeWalt Radio";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Bluetooth is used to discover, authorize, and control your DEWALT radio.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -307,8 +326,8 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "devplaceholder.$(PROJECT_UNIQUE_VALUE:identifier).$(PRODUCT_NAME:rfc1034identifier)";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.novem.DeWaltRadio;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -326,23 +345,37 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		000000000000000010000000 /* Build configuration list for PBXProject "Dewalt Radio" */ = {
+		000000000000000010000000 /* Build configuration list for PBXProject "DeWalt Radio" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				000000000000000011000000 /* Debug configuration for PBXProject "Dewalt Radio" */,
-				000000000000000012000000 /* Release configuration for PBXProject "Dewalt Radio" */,
+				000000000000000011000000 /* Debug configuration for PBXProject "DeWalt Radio" */,
+				000000000000000012000000 /* Release configuration for PBXProject "DeWalt Radio" */,
 			);
 			defaultConfigurationName = Release;
 		};
-		000000000000000110000000 /* Build configuration list for PBXNativeTarget "Dewalt Radio" */ = {
+		000000000000000110000000 /* Build configuration list for PBXNativeTarget "DeWalt Radio" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				000000000000000111000000 /* Debug configuration for PBXNativeTarget "Dewalt Radio" */,
-				000000000000000112000000 /* Release configuration for PBXNativeTarget "Dewalt Radio" */,
+				000000000000000111000000 /* Debug configuration for PBXNativeTarget "DeWalt Radio" */,
+				000000000000000112000000 /* Release configuration for PBXNativeTarget "DeWalt Radio" */,
 			);
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		CB5178D3307EDCC70060CAB4 /* XCLocalSwiftPackageReference "../dewalt-radio-kit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "../dewalt-radio-kit";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CB5178D4307EDCC70060CAB4 /* DeWaltRadioKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DeWaltRadioKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 000000000000000000000000 /* Project object */;
 }
