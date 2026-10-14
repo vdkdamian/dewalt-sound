@@ -1,11 +1,11 @@
 //
 //  ContentView.swift
-//  DeWalt Radio
+//  DeWalt Sound
 //
 //  Created by Damian Van de Kauter on 13/10/2026.
 //
 
-import DeWaltRadioKit
+import DeWaltSoundKit
 import SwiftUI
 
 struct ContentView: View {
@@ -29,7 +29,7 @@ struct ContentView: View {
                     errorSection(error)
                 }
             }
-            .navigationTitle("DEWALT Radio")
+            .navigationTitle("DEWALT Sound")
             .sheet(isPresented: authorizationPresented) {
                 AuthorizationView(
                     code: $authorizationCode,
@@ -116,7 +116,10 @@ struct ContentView: View {
                 .disabled(controller.connectionState == .disconnecting)
             }
             if case .failed = controller.connectionState, controller.connectedRadio != nil {
-                Button("Pair with a new code") {
+                Button("Retry with saved PIN") {
+                    perform { try await controller.retryAuthorization() }
+                }
+                Button("Enter a new PIN") {
                     perform { try await controller.pairWithNewCode() }
                 }
             }

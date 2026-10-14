@@ -1,6 +1,6 @@
 //
 //  AuthorizationView.swift
-//  DeWalt Radio
+//  DeWalt Sound
 //
 //  Created by Damian Van de Kauter on 13/10/2026.
 //

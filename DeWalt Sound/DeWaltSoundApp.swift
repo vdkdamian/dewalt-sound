@@ -1,6 +1,6 @@
 import SwiftUI
 
-@main struct DeWaltRadioApp: App {
+@main struct DeWaltSoundApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
