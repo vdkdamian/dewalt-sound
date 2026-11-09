@@ -17,6 +17,9 @@ struct RadioView: View {
 
     private var source: RadioSource? { controller.radioState.status?.source }
     private var canControl: Bool { controller.connectionState == .authorized }
+    private var isPoweredOn: Bool {
+        controller.radioState.isPoweredOn ?? (source != nil && source != .off)
+    }
 
     var body: some View {
         List {
@@ -78,8 +81,24 @@ struct RadioView: View {
         }
         .navigationTitle(navigationTitle)
         .toolbar {
+            #if os(macOS)
+            ToolbarItem {
+                sourceMenu
+            }
+            #else
             ToolbarItem(placement: .topBarTrailing) {
                 sourceMenu
+            }
+            #endif
+            ToolbarItem(placement: .primaryAction) {
+                Button {
+                    perform { try await controller.setPower(!isPoweredOn) }
+                } label: {
+                    Label("Power", systemImage: "power")
+                }
+                .buttonStyle(.glassProminent)
+                .tint(isPoweredOn ? Color.accentColor : Color.secondary)
+                .disabled(!canControl)
             }
         }
         .onChange(of: controller.radioState.currentFMStation?.frequencyHundredthsMHz, initial: true) {
