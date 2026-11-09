@@ -68,6 +68,7 @@ struct ContentView: View {
                 dismiss: { isDiscoveryPresented = false },
                 perform: perform
             )
+            .presentationSizing(.page)
         }
         .sheet(isPresented: standaloneAuthorizationPresented) {
             AuthorizationView(

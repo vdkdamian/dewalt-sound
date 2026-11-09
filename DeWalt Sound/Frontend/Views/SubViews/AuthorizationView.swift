@@ -19,7 +19,9 @@ struct AuthorizationView: View {
                 Section {
                     Text("Enter the four-digit code displayed on the radio.")
                     TextField("0000", text: $code)
+                        #if os(iOS)
                         .keyboardType(.numberPad)
+                        #endif
                         .textContentType(.oneTimeCode)
                         .multilineTextAlignment(.center)
                         .font(.title.monospacedDigit())
