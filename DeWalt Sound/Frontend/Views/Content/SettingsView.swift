@@ -9,20 +9,40 @@ import DeWaltSoundKit
 import SwiftUI
 
 struct SettingsView: View {
-    let controller: RadioBluetoothController
+    let controller: RadioSession
+    let setup: () -> Void
+    let playback: Playback
+    @AppStorage("liveActivities") private var liveActivities = true
     let showDiscovery: () -> Void
     let perform: CommandPerformer
 
     var body: some View {
         Form {
+            Section("Connection") {
+                Button(action: setup) {
+                    LabeledContent("Connect via", value: controller.wifi ? "Wi-Fi" : "Bluetooth")
+                }
+                if let server = controller.server {
+                    if controller.shouldResume {
+                        Button("Reconnect Server to Radio") { perform { try await controller.resume() } }
+                    }
+                    Text(server.origin.absoluteString).foregroundStyle(.secondary)
+                    if let error = controller.networkError { Text(error).foregroundStyle(.red) }
+                    #if os(iOS)
+                    Toggle("Live Activities", isOn: $liveActivities)
+                    Text(playback.activityStatus ?? "Show FM and DAB on the Lock Screen and Dynamic Island.")
+                        .font(.caption).foregroundStyle(.secondary)
+                    #endif
+                }
+            }
             Section("Device") {
                 if let radio = controller.connectedRadio ?? controller.lastKnownRadio {
                     LabeledContent("Radio", value: radio.name)
                 }
-                if let model = controller.radioState.modelIdentifier {
+                if let model = controller.model {
                     LabeledContent("Model identifier", value: model)
                 }
-                if let firmware = controller.radioState.firmwareVersionIdentifier {
+                if let firmware = controller.firmware {
                     LabeledContent("Firmware identifier", value: firmware)
                 }
                 LabeledContent("Connection", value: controller.connectionState.description)
@@ -40,7 +60,7 @@ struct SettingsView: View {
                 }
             }
 
-            Section("Bluetooth") {
+            Section(controller.wifi ? "Server Bluetooth" : "Bluetooth") {
                 LabeledContent("Availability", value: controller.bluetoothAvailability.description)
 
                 Button {
@@ -69,7 +89,7 @@ struct SettingsView: View {
             Section("Application") {
                 LabeledContent("Name", value: "DEWALT Sound")
                 LabeledContent("Version", value: applicationVersion)
-                Text("Control supported DEWALT TSTAK radio sources, stations, presets, volume, and equalizer settings over Bluetooth Low Energy.")
+                Text("Control supported DEWALT TSTAK radio sources, stations, presets, volume, and equalizer settings via Bluetooth or Wi-Fi.")
                     .foregroundStyle(.secondary)
             }
         }

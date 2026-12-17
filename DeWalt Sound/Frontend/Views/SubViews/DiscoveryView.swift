@@ -9,7 +9,7 @@ import DeWaltSoundKit
 import SwiftUI
 
 struct DiscoveryView: View {
-    let controller: RadioBluetoothController
+    let controller: RadioSession
     @Binding var authorizationCode: String
     @Binding var errorMessage: String?
     let dismiss: () -> Void
@@ -34,18 +34,15 @@ struct DiscoveryView: View {
                     bluetoothStatus
                     discoveredRadios
                 }
-                .navigationTitle("Choose a Radio")
+                .navigationTitle(controller.wifi ? "Pair on Server" : "Choose a Radio")
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button("Done") {
-                            if controller.connectionState == .scanning {
-                                controller.stopScanning()
-                            }
                             dismiss()
                         }
                     }
                 }
-                .task {
+                .task(id: controller.bluetoothAvailability) {
                     startScanningIfPossible()
                 }
             }
@@ -72,7 +69,7 @@ struct DiscoveryView: View {
                     if controller.connectionState == .scanning {
                         controller.stopScanning()
                     }
-                    perform { try controller.startScanning() }
+                    perform { try await controller.startScanning() }
                 }
             }
 
@@ -116,7 +113,7 @@ struct DiscoveryView: View {
                     if controller.connectionState == .scanning {
                         controller.stopScanning()
                     } else {
-                        perform { try controller.startScanning() }
+                        perform { try await controller.startScanning() }
                     }
                 }
                 .disabled(controller.connectedRadio != nil)
@@ -161,7 +158,7 @@ struct DiscoveryView: View {
               controller.connectedRadio == nil,
               controller.connectionState != .scanning
         else { return }
-        perform { try controller.startScanning() }
+        perform { try await controller.startScanning() }
     }
 
     private func submitAuthorization() {
@@ -172,7 +169,7 @@ struct DiscoveryView: View {
 
     private var displayedError: String? {
         if let errorMessage { return errorMessage }
-        if let lastError = controller.lastError { return lastError }
+        if let lastError = controller.error { return lastError }
         if case let .failed(message) = controller.connectionState { return message }
         return nil
     }

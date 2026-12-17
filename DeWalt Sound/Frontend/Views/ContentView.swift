@@ -18,10 +18,22 @@ enum AppTab: Hashable {
 typealias CommandPerformer = (@escaping () async throws -> Void) -> Void
 
 struct ContentView: View {
-    @State private var controller = RadioBluetoothController()
+    @State private var controller = RadioSession()
     @State private var selectedTab: AppTab = .radio
     @State private var isDiscoveryPresented = false
-    @State private var didOfferFirstDiscovery = false
+    @State private var expanded = false
+    @State private var setup = false
+    @State private var restored = false
+    @State private var playback = Playback()
+    @AppStorage("liveActivities") private var liveActivities = true
+    @Environment(\.scenePhase) private var phase
+
+    private struct PlaybackKey: Equatable {
+        let broadcast: NowPlaying?
+        let server: URL?
+        let enabled: Bool
+        let active: Bool
+    }
     @State private var authorizationCode = ""
     @State private var commandError: String?
 
@@ -51,16 +63,49 @@ struct ContentView: View {
                 NavigationStack {
                     SettingsView(
                         controller: controller,
+                        setup: { setup = true },
+                        playback: playback,
                         showDiscovery: { isDiscoveryPresented = true },
                         perform: perform
                     )
                 }
             }
         }
+        #if os(iOS)
+        .tabViewBottomAccessory(isEnabled: controller.broadcast != nil || controller.networkError != nil) { miniPlayer }
+        #else
+        .safeAreaInset(edge: .bottom) { miniPlayer.padding(.horizontal) }
+        #endif
         .safeAreaInset(edge: .bottom, spacing: 0) {
             ConnectionStatusAccessory(state: controller.connectionState)
         }
-        .sheet(isPresented: $isDiscoveryPresented) {
+        .task {
+            guard !restored else { return }
+            await controller.restore()
+            restored = true
+            setup = !controller.configured
+            if !setup { offerDiscovery() }
+        }
+        .task(id: phase == .active && restored ? controller.server?.origin : nil) {
+            if phase == .active && restored { await controller.monitor() }
+        }
+        .task(id: PlaybackKey(broadcast: controller.broadcast, server: controller.server?.origin,
+                              enabled: liveActivities, active: phase == .active && restored)) {
+            guard phase == .active, restored else { return }
+            await playback.follow(controller.broadcast, server: controller.server, enabled: liveActivities)
+        }
+        .onOpenURL { url in
+            if url.scheme == "dewalt-sound", url.host == "player" { expanded = true }
+        }
+        .onChange(of: controller.broadcast) { _, value in
+            if value == nil { expanded = false }
+        }
+        .sheet(isPresented: $setup, onDismiss: offerDiscovery) {
+            ConnectionSetup(controller: controller) { setup = false }
+        }
+        .sheet(isPresented: $isDiscoveryPresented, onDismiss: {
+            if controller.connectionState == .scanning { controller.stopScanning() }
+        }) {
             DiscoveryView(
                 controller: controller,
                 authorizationCode: $authorizationCode,
@@ -97,19 +142,30 @@ struct ContentView: View {
                 selectedTab = .radio
             }
         }
-        .onChange(of: controller.bluetoothAvailability, initial: true) { _, availability in
-            guard !didOfferFirstDiscovery,
-                  availability != .unknown,
-                  !controller.hasConfiguredRadio
-            else { return }
-            didOfferFirstDiscovery = true
-            isDiscoveryPresented = true
-        }
         .onChange(of: controller.connectionState) { _, state in
             if state == .authorized {
                 isDiscoveryPresented = false
                 authorizationCode = ""
             }
+        }
+    }
+
+    @ViewBuilder private var miniPlayer: some View {
+        if let error = controller.networkError {
+            Button { setup = true } label: {
+                Label(error, systemImage: "wifi.exclamationmark")
+                    .font(.subheadline).lineLimit(2).padding(.horizontal)
+            }.buttonStyle(.plain)
+        } else if let broadcast = controller.broadcast {
+            let track = playback.track
+            let current = track?.station == broadcast.station && track?.source == broadcast.source
+            Player(track: current ? track ?? broadcast : broadcast, controller: controller, perform: perform, expanded: $expanded)
+        }
+    }
+
+    private func offerDiscovery() {
+        if controller.configured && !controller.hasConfiguredRadio && controller.connectedRadio == nil && controller.networkError == nil {
+            isDiscoveryPresented = true
         }
     }
 
@@ -133,7 +189,7 @@ struct ContentView: View {
         Binding(
             get: {
                 controller.connectionState == .authorizationCodeRequired &&
-                !isDiscoveryPresented
+                !isDiscoveryPresented && !setup
             },
             set: { _ in }
         )
@@ -141,14 +197,14 @@ struct ContentView: View {
 
     private var displayedError: String? {
         if let commandError { return commandError }
-        if let lastError = controller.lastError { return lastError }
+        if let lastError = controller.error { return lastError }
         if case let .failed(message) = controller.connectionState { return message }
         return nil
     }
 
     private var errorPresented: Binding<Bool> {
         Binding(
-            get: { displayedError != nil && !isDiscoveryPresented },
+            get: { displayedError != nil && !isDiscoveryPresented && !setup },
             set: { presented in
                 if !presented { clearErrors() }
             }

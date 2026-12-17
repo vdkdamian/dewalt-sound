@@ -9,7 +9,7 @@ import DeWaltSoundKit
 import SwiftUI
 
 struct FavoritesView: View {
-    let controller: RadioBluetoothController
+    let controller: RadioSession
     let perform: CommandPerformer
 
     private var canControl: Bool { controller.connectionState == .authorized }
