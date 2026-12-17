@@ -1,0 +1,83 @@
+# DeWalt Sound
+
+Open `DeWalt Sound.xcodeproj` in Xcode 27 with the matching checkout of
+`../dewalt-sound-kit`. Build the **DeWalt Sound** scheme. On iOS it embeds
+the LiveRadio widget extension. Sign the app and widget with the same team.
+
+## First connection
+
+- **Bluetooth** starts the iPhone's own BLE controller. Choose the radio and
+  enter its four-digit code. This works without a server.
+- **Wi-Fi** uses the [server](../dewalt-sound-server/README.md) as the BLE
+  central. The phone and Pi keep separate pairing credentials. Select
+  the advertised server or enter its address, e.g. `raspberrypi.local:8080`.
+  Verify the address before entering an API token. Local HTTP is plaintext.
+  The token is stored in the device Keychain for that origin.
+
+### Install on a Raspberry Pi Zero 2 W
+
+1. In [Raspberry Pi Imager](https://www.raspberrypi.com/documentation/computers/imager.html)
+   choose **Raspberry Pi OS Lite (64-bit)**, Bookworm or Trixie. Set the hostname
+   to `dewalt`, configure your 2.4 GHz Wi-Fi and country, and create an account
+   with a strong unique password. Enable SSH with password authentication.
+2. Boot the Pi on a trusted network with internet access. Keep the iPhone on
+   the same network and grant the app local network access. Allow a few
+   minutes for first boot. The Pi needs Python 3, sudo and 512 MB free storage.
+3. In **Wi-Fi → Install on Raspberry Pi**, enter the Imager username and tap
+   **Find Raspberry Pi**. Use `dewalt.local` or the Pi's IPv4 address. Confirm
+   the SSH fingerprint belongs to your Pi. The app remembers the fingerprint
+   for future installs and asks separately if the key changes.
+4. Enter the Imager password and tap **Trust and Install**. Keep the app open.
+   The app transfers the bundled server over SSH, checks its SHA-256 digest,
+   installs system packages, enables Bluetooth, Bonjour and the systemd
+   service, and verifies the authenticated server response. The SSH password
+   is used in memory only. The Pi generates the API token and sends it back
+   over SSH. The app saves the token in Keychain and connects automatically.
+5. Turn on the radio, choose it and enter the four-digit PIN shown on its display.
+
+SSH uses port 22. The server uses HTTP on port 8080. Keep both on your
+trusted LAN. Do not forward them to the internet. This flow does not
+install Apple push credentials. Configure them separately for background
+Live Activity updates.
+
+Repeat the installation to update the server or recover the token after
+reinstalling the app. Existing compatible settings and radio pairing data
+are retained. If the startup check fails, the installer restores previous
+server files. Installed OS packages remain. After a network interruption,
+reconnect and retry. If the Pi cannot be found, try its IPv4 address from
+your router. For custom ports, SSH keys only or a manually managed service,
+use **Manual installation** and the [deployment guide](../dewalt-sound-server/README.md).
+
+### Rebuild the bundled ARM64 server
+
+The app already includes the compressed server. Developers changing the
+server or kit can run `../dewalt-sound-server/deploy/build-pi-package.sh`
+with Docker running and all three repositories checked out next to each
+other. Rebuild the app afterwards. The script uses Swift 6.4.1 on ARM64
+Debian Bookworm and statically links the Swift runtime. Keep the compressed
+binary, digest and service definitions together. From `PiInstaller`, run
+`swift test` and `python3 -B Checks/test_install.py` for offline checks.
+
+### Switching connection
+
+Use **Settings → Connect via** to change mode. Switching to Bluetooth asks
+the server to release the radio. Switching back resumes the configured
+server connection. Disconnecting the server's radio affects all clients.
+The app polls the snapshot in the foreground. Wi-Fi controls the radio,
+it does not stream the audio to the phone.
+
+## Now playing
+
+Tap the player above the tab bar for volume. FM and DAB supply station
+identity. The kit checks [Nu op de Radio](https://nuopderadio.be/stubru/) for Studio Brussel
+and other recognized VRT stations, and the station feeds for Qmusic Belgium and Joe Belgium over HTTPS on the phone and, during background pushes, on
+the server. VRT track times use catalogue durations when available and a four-minute limit otherwise. Broadcast
+delay and regional feeds can differ. Other sources show station, frequency
+or input. No audio is uploaded.
+
+Wi-Fi FM and DAB start a Live Activity when enabled in Settings. Tapping
+it opens the player. Enable Push Notifications on the app identifier for
+device signing. Without the server's optional APNs setup, updates rely
+on foreground execution and are marked stale after five minutes. See the
+server README for the required credentials. Verify pushes on a physical
+iPhone with the correct sandbox or production profile.

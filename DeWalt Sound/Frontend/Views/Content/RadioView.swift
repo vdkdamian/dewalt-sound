@@ -9,7 +9,7 @@ import DeWaltSoundKit
 import SwiftUI
 
 struct RadioView: View {
-    let controller: RadioBluetoothController
+    let controller: RadioSession
     let perform: CommandPerformer
 
     @State private var draftFrequency = 9_870.0
@@ -70,12 +70,6 @@ struct RadioView: View {
                         systemImage: "radio",
                         description: Text("Connect a radio to view and control its current source.")
                     )
-                }
-            }
-
-            if source != nil, source != .off {
-                Section("Volume") {
-                    VolumeControl(controller: controller, perform: perform)
                 }
             }
         }
@@ -146,8 +140,15 @@ struct RadioView: View {
     @ViewBuilder
     private var dabContent: some View {
         Section("Now Playing") {
-            HStack(alignment: .firstTextBaseline) {
+            HStack(spacing: 14) {
+                Image(systemName: "antenna.radiowaves.left.and.right")
+                    .font(.title2.bold())
+                    .foregroundStyle(.black)
+                    .frame(width: 56, height: 56)
+                    .background(Color.accentColor.gradient, in: .rect(cornerRadius: 13))
                 VStack(alignment: .leading, spacing: 4) {
+                    Text("DAB · " + (controller.wifi ? "Wi-Fi" : "Bluetooth"))
+                        .font(.caption.weight(.medium)).foregroundStyle(.secondary)
                     Text(controller.radioState.currentDABStation?.name ?? "DAB")
                         .font(.title2.weight(.semibold))
                     if let station = controller.radioState.currentDABStation,
@@ -182,14 +183,19 @@ struct RadioView: View {
                                 .foregroundStyle(station.isActive ? .primary : .secondary)
                             Spacer()
                             if controller.radioState.currentDABStation?.stationIndex == station.stationIndex {
-                                Image(systemName: "checkmark")
+                                Image(systemName: "waveform")
+                                    .foregroundStyle(Color.accentColor)
+                                    .accessibilityLabel("Selected station")
                             }
                         }
                     }
+                    .buttonStyle(.plain)
                     .disabled(!canControl || !station.isActive)
                 }
             }
 
+        }
+        Section {
             Button {
                 perform { try await controller.scanDAB() }
             } label: {
@@ -204,12 +210,18 @@ struct RadioView: View {
             }
             .disabled(!canControl)
         }
+        .tint(.primary)
     }
 
     @ViewBuilder
     private var fmContent: some View {
         Section("Now Playing") {
-            HStack(alignment: .firstTextBaseline) {
+            HStack(spacing: 14) {
+                Image(systemName: "antenna.radiowaves.left.and.right")
+                    .font(.title2.bold())
+                    .foregroundStyle(.black)
+                    .frame(width: 56, height: 56)
+                    .background(Color.accentColor.gradient, in: .rect(cornerRadius: 13))
                 VStack(alignment: .leading, spacing: 4) {
                     if let name = controller.radioState.currentFMStation?.name {
                         Text(name)
@@ -309,8 +321,8 @@ struct RadioView: View {
     }
 }
 
-private struct VolumeControl: View {
-    let controller: RadioBluetoothController
+struct VolumeControl: View {
+    let controller: RadioSession
     let perform: CommandPerformer
 
     @State private var draftVolume = 0.0
@@ -327,9 +339,7 @@ private struct VolumeControl: View {
                     step: 1,
                     onEditingChanged: { editing in
                         isEditing = editing
-                        if editing {
-                            draftVolume = Double(parameters.volume)
-                        } else {
+                        if !editing {
                             perform { try await controller.setVolume(Int(draftVolume)) }
                         }
                     }

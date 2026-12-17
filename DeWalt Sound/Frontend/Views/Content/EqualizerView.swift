@@ -9,7 +9,7 @@ import DeWaltSoundKit
 import SwiftUI
 
 struct EqualizerView: View {
-    let controller: RadioBluetoothController
+    let controller: RadioSession
     let perform: CommandPerformer
 
     @State private var bass = 0.0

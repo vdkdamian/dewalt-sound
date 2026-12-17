@@ -5,6 +5,23 @@
 	};
 	objectVersion = 90;
 	objects = {
+        DA0000000000000000000001 = {isa = XCLocalSwiftPackageReference; relativePath = PiInstaller; };
+        DA0000000000000000000002 = {isa = XCSwiftPackageProductDependency; package = DA0000000000000000000001; productName = PiInstaller; };
+        DA0000000000000000000003 = {isa = PBXBuildFile; productRef = DA0000000000000000000002; };
+		DC0000000000000000000001 = {isa = PBXFileSystemSynchronizedRootGroup; path = Shared; sourceTree = "<group>"; };
+		DC0000000000000000000002 = {isa = PBXFileSystemSynchronizedRootGroup; path = LiveRadio; sourceTree = "<group>"; };
+		DC0000000000000000000003 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = LiveRadio.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DC0000000000000000000004 = {isa = PBXBuildFile; fileRef = DC0000000000000000000003; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DC0000000000000000000005 = {isa = PBXCopyFilesBuildPhase; dstPath = ""; dstSubfolderSpec = 13; files = (DC0000000000000000000004, ); name = "Embed App Extensions"; };
+		DC0000000000000000000006 = {isa = PBXTargetDependency; target = DC0000000000000000000007; platformFilter = ios; };
+		DC0000000000000000000007 = {isa = PBXNativeTarget; buildConfigurationList = DC0000000000000000000008; buildPhases = (DC0000000000000000000011, DC0000000000000000000012, ); fileSystemSynchronizedGroups = (DC0000000000000000000001, DC0000000000000000000002, ); name = LiveRadio; productReference = DC0000000000000000000003; productType = "com.apple.product-type.app-extension"; packageProductDependencies = (DC0000000000000000000013, ); };
+		DC0000000000000000000008 = {isa = XCConfigurationList; buildConfigurations = (DC0000000000000000000009, DC0000000000000000000010, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		DC0000000000000000000009 = {isa = XCBuildConfiguration; buildSettings = { APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = KV83W93LTV; CURRENT_PROJECT_VERSION = 10001; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = LiveInfo.plist; INFOPLIST_KEY_CFBundleDisplayName = "DeWalt Sound"; MARKETING_VERSION = 1.0.0; PRODUCT_BUNDLE_IDENTIFIER = com.novem.DeWaltSound.LiveRadio; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SKIP_INSTALL = YES; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); }; name = Debug; };
+		DC0000000000000000000010 = {isa = XCBuildConfiguration; buildSettings = { APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = KV83W93LTV; CURRENT_PROJECT_VERSION = 10001; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = LiveInfo.plist; INFOPLIST_KEY_CFBundleDisplayName = "DeWalt Sound"; MARKETING_VERSION = 1.0.0; PRODUCT_BUNDLE_IDENTIFIER = com.novem.DeWaltSound.LiveRadio; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SKIP_INSTALL = YES; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); }; name = Release; };
+		DC0000000000000000000011 = {isa = PBXSourcesBuildPhase; files = (); };
+		DC0000000000000000000012 = {isa = PBXFrameworksBuildPhase; files = (DC0000000000000000000014, ); };
+		DC0000000000000000000013 = {isa = XCSwiftPackageProductDependency; productName = DeWaltSoundKit; };
+		DC0000000000000000000014 = {isa = PBXBuildFile; productRef = DC0000000000000000000013; };
 
 /* Begin PBXBuildFile section */
 		CB5178D5307EDCC70060CAB4 /* DeWaltSoundKit in Frameworks */ = {isa = PBXBuildFile; productRef = CB5178D4307EDCC70060CAB4 /* DeWaltSoundKit */; };
@@ -26,6 +43,7 @@
 		000000000000000130000000 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				DA0000000000000000000003,
 				CB5178D5307EDCC70060CAB4 /* DeWaltSoundKit in Frameworks */,
 			);
 		};
@@ -35,6 +53,8 @@
 		000000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				DC0000000000000000000001,
+				DC0000000000000000000002,
 				000000000000000000000010 /* DeWalt Sound */,
 				000000000000000000000020 /* Products */,
 			);
@@ -43,6 +63,7 @@
 		000000000000000000000020 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				DC0000000000000000000003,
 				000000000000000000000120 /* DeWalt Sound.app */,
 			);
 			name = Products;
@@ -58,14 +79,18 @@
 				000000000000000120000000 /* Sources */,
 				000000000000000130000000 /* Frameworks */,
 				000000000000000140000000 /* Resources */,
+				DC0000000000000000000005,
 			);
+			dependencies = (DC0000000000000000000006, );
 			buildRules = (
 			);
 			fileSystemSynchronizedGroups = (
+				DC0000000000000000000001,
 				000000000000000000000010 /* DeWalt Sound */,
 			);
 			name = "DeWalt Sound";
 			packageProductDependencies = (
+				DA0000000000000000000002,
 				CB5178D4307EDCC70060CAB4 /* DeWaltSoundKit */,
 			);
 			productName = "DeWalt Sound";
@@ -97,6 +122,7 @@
 			mainGroup = 000000000000000000000001;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				DA0000000000000000000001,
 				CB5178D3307EDCC70060CAB4 /* XCLocalSwiftPackageReference "../dewalt-sound-kit" */,
 			);
 			preferredProjectObjectVersion = 90;
@@ -104,6 +130,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				DC0000000000000000000007,
 				000000000000000100000000 /* DeWalt Sound */,
 			);
 		};
@@ -267,6 +294,9 @@
 				CURRENT_PROJECT_VERSION = 10001;
 				DEVELOPMENT_TEAM = KV83W93LTV;
 				ENABLE_APP_SANDBOX = YES;
+                ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+                INFOPLIST_FILE = AppInfo.plist;
+                "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App.entitlements;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -310,6 +340,9 @@
 				CURRENT_PROJECT_VERSION = 10001;
 				DEVELOPMENT_TEAM = KV83W93LTV;
 				ENABLE_APP_SANDBOX = YES;
+                ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+                INFOPLIST_FILE = AppInfo.plist;
+                "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App.entitlements;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
