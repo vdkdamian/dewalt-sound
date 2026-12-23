@@ -26,7 +26,7 @@ public struct ServerRelease: Sendable {
         let release = try JSONDecoder().decode(Release.self, from: metadata)
         let tag = release.tag_name
         guard !release.draft, !release.prerelease,
-              tag.wholeMatch(of: /v[0-9]+\.[0-9]+\.[0-9]+/) != nil,
+              tag.wholeMatch(of: /v?[0-9]+\.[0-9]+\.[0-9]+/) != nil,
               let file = release.assets.first(where: { $0.name == "server-arm64.gz" }),
               (1...67_108_864).contains(file.size),
               let digest = file.digest, digest.wholeMatch(of: /sha256:[a-f0-9]{64}/) != nil,
