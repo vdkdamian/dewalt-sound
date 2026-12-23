@@ -176,7 +176,7 @@ def install(manifest):
         stage("Installing Bluetooth and network services")
         os.environ["DEBIAN_FRONTEND"] = "noninteractive"
         curl = "libcurl4t64" if int(Path("/etc/debian_version").read_text().split(".")[0]) >= 13 else "libcurl4"
-        packages = ["bluez", "dbus", "avahi-daemon", "ca-certificates", curl, "libstdc++6", "zlib1g"]
+        packages = ["bluez", "rfkill", "dbus", "avahi-daemon", "ca-certificates", curl, "libstdc++6", "zlib1g"]
         try:
             run("apt-get", "-o", "Acquire::Retries=2", "update", timeout=300)
             run("apt-get", "-o", "DPkg::Lock::Timeout=120", "install", "-y",
@@ -193,6 +193,9 @@ def install(manifest):
         except KeyError:
             run("useradd", "--system", "--user-group", "--home", "/var/lib/dewalt-sound-server",
                 "--shell", "/usr/sbin/nologin", ACCOUNT)
+        # A fresh Raspberry Pi OS image can boot with Bluetooth soft-blocked.
+        # systemd-rfkill keeps the unblocked state across reboots.
+        run("rfkill", "unblock", "bluetooth", check=False)
         run("systemctl", "enable", "--now", "bluetooth", "avahi-daemon")
         run("systemctl", "start", "dbus")
         activate(folder, executable, manifest, token)
