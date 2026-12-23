@@ -5,30 +5,39 @@
 	};
 	objectVersion = 90;
 	objects = {
-        DA0000000000000000000001 = {isa = XCLocalSwiftPackageReference; relativePath = PiInstaller; };
-        DA0000000000000000000002 = {isa = XCSwiftPackageProductDependency; package = DA0000000000000000000001; productName = PiInstaller; };
-        DA0000000000000000000003 = {isa = PBXBuildFile; productRef = DA0000000000000000000002; };
-		DC0000000000000000000001 = {isa = PBXFileSystemSynchronizedRootGroup; path = Shared; sourceTree = "<group>"; };
-		DC0000000000000000000002 = {isa = PBXFileSystemSynchronizedRootGroup; path = LiveRadio; sourceTree = "<group>"; };
-		DC0000000000000000000003 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = LiveRadio.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		DC0000000000000000000004 = {isa = PBXBuildFile; fileRef = DC0000000000000000000003; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		DC0000000000000000000005 = {isa = PBXCopyFilesBuildPhase; dstPath = ""; dstSubfolderSpec = 13; files = (DC0000000000000000000004, ); name = "Embed App Extensions"; };
-		DC0000000000000000000006 = {isa = PBXTargetDependency; target = DC0000000000000000000007; platformFilter = ios; };
-		DC0000000000000000000007 = {isa = PBXNativeTarget; buildConfigurationList = DC0000000000000000000008; buildPhases = (DC0000000000000000000011, DC0000000000000000000012, ); fileSystemSynchronizedGroups = (DC0000000000000000000001, DC0000000000000000000002, ); name = LiveRadio; productReference = DC0000000000000000000003; productType = "com.apple.product-type.app-extension"; packageProductDependencies = (DC0000000000000000000013, ); };
-		DC0000000000000000000008 = {isa = XCConfigurationList; buildConfigurations = (DC0000000000000000000009, DC0000000000000000000010, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-		DC0000000000000000000009 = {isa = XCBuildConfiguration; buildSettings = { APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = KV83W93LTV; CURRENT_PROJECT_VERSION = 10001; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = LiveInfo.plist; INFOPLIST_KEY_CFBundleDisplayName = "DeWalt Sound"; MARKETING_VERSION = 1.0.0; PRODUCT_BUNDLE_IDENTIFIER = com.novem.DeWaltSound.LiveRadio; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SKIP_INSTALL = YES; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); }; name = Debug; };
-		DC0000000000000000000010 = {isa = XCBuildConfiguration; buildSettings = { APPLICATION_EXTENSION_API_ONLY = YES; CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = KV83W93LTV; CURRENT_PROJECT_VERSION = 10001; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = LiveInfo.plist; INFOPLIST_KEY_CFBundleDisplayName = "DeWalt Sound"; MARKETING_VERSION = 1.0.0; PRODUCT_BUNDLE_IDENTIFIER = com.novem.DeWaltSound.LiveRadio; PRODUCT_NAME = "$(TARGET_NAME)"; SDKROOT = iphoneos; SKIP_INSTALL = YES; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); }; name = Release; };
-		DC0000000000000000000011 = {isa = PBXSourcesBuildPhase; files = (); };
-		DC0000000000000000000012 = {isa = PBXFrameworksBuildPhase; files = (DC0000000000000000000014, ); };
-		DC0000000000000000000013 = {isa = XCSwiftPackageProductDependency; productName = DeWaltSoundKit; };
-		DC0000000000000000000014 = {isa = PBXBuildFile; productRef = DC0000000000000000000013; };
 
 /* Begin PBXBuildFile section */
 		CB5178D5307EDCC70060CAB4 /* DeWaltSoundKit in Frameworks */ = {isa = PBXBuildFile; productRef = CB5178D4307EDCC70060CAB4 /* DeWaltSoundKit */; };
+		DA0000000000000000000003 /* PiInstaller in Frameworks */ = {isa = PBXBuildFile; productRef = DA0000000000000000000002 /* PiInstaller */; };
+		DC0000000000000000000004 /* LiveRadio.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = DC0000000000000000000003 /* LiveRadio.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DC0000000000000000000014 /* DeWaltSoundKit in Frameworks */ = {isa = PBXBuildFile; productRef = DC0000000000000000000013 /* DeWaltSoundKit */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CB21996730DC8A8A00A70393 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DC0000000000000000000007;
+			remoteInfo = LiveRadio;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DC0000000000000000000005 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				DC0000000000000000000004 /* LiveRadio.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* DeWalt Sound.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "DeWalt Sound.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		DC0000000000000000000003 /* LiveRadio.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = LiveRadio.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -37,14 +46,30 @@
 			path = "DeWalt Sound";
 			sourceTree = "<group>";
 		};
+		DC0000000000000000000001 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		DC0000000000000000000002 /* LiveRadio */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = LiveRadio;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		000000000000000130000000 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
-				DA0000000000000000000003,
+				DA0000000000000000000003 /* PiInstaller in Frameworks */,
 				CB5178D5307EDCC70060CAB4 /* DeWaltSoundKit in Frameworks */,
+			);
+		};
+		DC0000000000000000000012 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				DC0000000000000000000014 /* DeWaltSoundKit in Frameworks */,
 			);
 		};
 /* End PBXFrameworksBuildPhase section */
@@ -53,8 +78,8 @@
 		000000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
-				DC0000000000000000000001,
-				DC0000000000000000000002,
+				DC0000000000000000000001 /* Shared */,
+				DC0000000000000000000002 /* LiveRadio */,
 				000000000000000000000010 /* DeWalt Sound */,
 				000000000000000000000020 /* Products */,
 			);
@@ -63,7 +88,7 @@
 		000000000000000000000020 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				DC0000000000000000000003,
+				DC0000000000000000000003 /* LiveRadio.appex */,
 				000000000000000000000120 /* DeWalt Sound.app */,
 			);
 			name = Products;
@@ -79,23 +104,46 @@
 				000000000000000120000000 /* Sources */,
 				000000000000000130000000 /* Frameworks */,
 				000000000000000140000000 /* Resources */,
-				DC0000000000000000000005,
+				DC0000000000000000000005 /* Embed App Extensions */,
 			);
-			dependencies = (DC0000000000000000000006, );
 			buildRules = (
 			);
+			dependencies = (
+				DC0000000000000000000006 /* PBXTargetDependency */,
+			);
 			fileSystemSynchronizedGroups = (
-				DC0000000000000000000001,
 				000000000000000000000010 /* DeWalt Sound */,
+				DC0000000000000000000001 /* Shared */,
 			);
 			name = "DeWalt Sound";
 			packageProductDependencies = (
-				DA0000000000000000000002,
+				DA0000000000000000000002 /* PiInstaller */,
 				CB5178D4307EDCC70060CAB4 /* DeWaltSoundKit */,
 			);
 			productName = "DeWalt Sound";
 			productReference = 000000000000000000000120 /* DeWalt Sound.app */;
 			productType = "com.apple.product-type.application";
+		};
+		DC0000000000000000000007 /* LiveRadio */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DC0000000000000000000008 /* Build configuration list for PBXNativeTarget "LiveRadio" */;
+			buildPhases = (
+				DC0000000000000000000011 /* Sources */,
+				DC0000000000000000000012 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				DC0000000000000000000001 /* Shared */,
+				DC0000000000000000000002 /* LiveRadio */,
+			);
+			name = LiveRadio;
+			packageProductDependencies = (
+				DC0000000000000000000013 /* DeWaltSoundKit */,
+			);
+			productName = LiveRadio;
+			productReference = DC0000000000000000000003 /* LiveRadio.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -122,7 +170,7 @@
 			mainGroup = 000000000000000000000001;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				DA0000000000000000000001,
+				DA0000000000000000000001 /* XCLocalSwiftPackageReference "PiInstaller" */,
 				CB5178D3307EDCC70060CAB4 /* XCLocalSwiftPackageReference "../dewalt-sound-kit" */,
 			);
 			preferredProjectObjectVersion = 90;
@@ -130,7 +178,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				DC0000000000000000000007,
+				DC0000000000000000000007 /* LiveRadio */,
 				000000000000000100000000 /* DeWalt Sound */,
 			);
 		};
@@ -150,7 +198,21 @@
 			files = (
 			);
 		};
+		DC0000000000000000000011 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DC0000000000000000000006 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = DC0000000000000000000007 /* LiveRadio */;
+			targetProxy = CB21996730DC8A8A00A70393 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		000000000000000011000000 /* Debug configuration for PBXProject "DeWalt Sound" */ = {
@@ -290,16 +352,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "DeWalt Sound";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10001;
+				CURRENT_PROJECT_VERSION = 11003;
 				DEVELOPMENT_TEAM = KV83W93LTV;
 				ENABLE_APP_SANDBOX = YES;
-                ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
-                INFOPLIST_FILE = AppInfo.plist;
-                "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App.entitlements;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppInfo.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "DeWalt Sound";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Bluetooth is used to discover, authorize, and control your DEWALT sound system.";
@@ -315,7 +377,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.novem.DeWaltSound;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -336,16 +398,16 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "DeWalt Sound";
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10001;
+				CURRENT_PROJECT_VERSION = 11003;
 				DEVELOPMENT_TEAM = KV83W93LTV;
 				ENABLE_APP_SANDBOX = YES;
-                ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
-                INFOPLIST_FILE = AppInfo.plist;
-                "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App.entitlements;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AppInfo.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "DeWalt Sound";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "Bluetooth is used to discover, authorize, and control your DEWALT sound system.";
@@ -361,7 +423,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.novem.DeWaltSound;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -374,6 +436,58 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
+			};
+			name = Release;
+		};
+		DC0000000000000000000009 /* Debug configuration for PBXNativeTarget "LiveRadio" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 11003;
+				DEVELOPMENT_TEAM = KV83W93LTV;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LiveInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "DeWalt Sound";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.novem.DeWaltSound.LiveRadio;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DC0000000000000000000010 /* Release configuration for PBXNativeTarget "LiveRadio" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 11003;
+				DEVELOPMENT_TEAM = KV83W93LTV;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LiveInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "DeWalt Sound";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.novem.DeWaltSound.LiveRadio;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -396,6 +510,14 @@
 			);
 			defaultConfigurationName = Release;
 		};
+		DC0000000000000000000008 /* Build configuration list for PBXNativeTarget "LiveRadio" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DC0000000000000000000009 /* Debug configuration for PBXNativeTarget "LiveRadio" */,
+				DC0000000000000000000010 /* Release configuration for PBXNativeTarget "LiveRadio" */,
+			);
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -403,10 +525,23 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = "../dewalt-sound-kit";
 		};
+		DA0000000000000000000001 /* XCLocalSwiftPackageReference "PiInstaller" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = PiInstaller;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		CB5178D4307EDCC70060CAB4 /* DeWaltSoundKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DeWaltSoundKit;
+		};
+		DA0000000000000000000002 /* PiInstaller */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = DA0000000000000000000001 /* XCLocalSwiftPackageReference "PiInstaller" */;
+			productName = PiInstaller;
+		};
+		DC0000000000000000000013 /* DeWaltSoundKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DeWaltSoundKit;
 		};
