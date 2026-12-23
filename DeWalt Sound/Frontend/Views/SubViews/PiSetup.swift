@@ -8,7 +8,14 @@ import UIKit
 struct PiSetup: View {
     let controller: RadioSession
     let finish: () -> Void
-    @State private var host = "dewalt.local"
+    @State private var host: String
+
+    init(controller: RadioSession, finish: @escaping () -> Void) {
+        self.controller = controller
+        self.finish = finish
+        _host = State(initialValue: controller.server?.origin.host ?? "dewalt.local")
+    }
+
     @State private var username = ""
     @State private var password = ""
     @State private var fingerprint: String?
@@ -16,6 +23,8 @@ struct PiSetup: View {
     @State private var stage = ""
     @State private var progress: Double?
     @State private var work: Task<Void, Never>?
+    @State private var release: ServerRelease?
+    @State private var useRelease = false
     @State private var completed = false
     @State private var showingReplacement = false
 
@@ -27,11 +36,41 @@ struct PiSetup: View {
     var body: some View {
         Form {
             Section {
-                Label("Flash Raspberry Pi OS Lite (64-bit) with Raspberry Pi Imager.", systemImage: "sdcard")
-                Text("Set the hostname to dewalt, add your 2.4 GHz Wi-Fi and create a user. Enable SSH with password authentication.")
+                Label("For a new Pi, flash Raspberry Pi OS Lite (64-bit) with Raspberry Pi Imager.", systemImage: "sdcard")
+                Text("Enable SSH with password authentication and connect the Pi to your 2.4 GHz Wi-Fi. For updates, use the existing hostname and user.")
                 Text("Start the Pi, allow a few minutes for first boot and stay on the same trusted network. The Pi needs internet for system packages.")
             } header: {
                 Text("Before you begin")
+            }
+
+            if !completed {
+                Section("Server version") {
+                    if let release {
+                        Picker("Install", selection: $useRelease) {
+                            Text("Bundled with app").tag(false)
+                            Text("GitHub " + release.version).tag(true)
+                        }
+                        Text("Choose the release to install. The Pi will restart its server and keep the radio pairing.")
+                            .font(.footnote)
+                    } else {
+                        Button("Check for server updates") {
+                            error = nil
+                            stage = "Checking GitHub Releases"
+                            work = Task {
+                                defer { work = nil }
+                                do {
+                                    release = try await ServerRelease.latest()
+                                    useRelease = false
+                                } catch {
+                                    self.error = Task.isCancelled ? nil : error.localizedDescription
+                                }
+                            }
+                        }
+                        Text("Uses the bundled version unless you select a GitHub release.")
+                            .font(.footnote)
+                    }
+                }
+                .disabled(running)
             }
 
             Section("Raspberry Pi") {
@@ -132,7 +171,7 @@ struct PiSetup: View {
                 }
                 let origin = try RadioServer.endpoint(installer.host).absoluteString
                 if !completed {
-                    let token = try await installer.install(password: password, fingerprint: fingerprint) { event in
+                    let token = try await installer.install(password: password, fingerprint: fingerprint, release: useRelease ? release : nil) { event in
                         Task { @MainActor in
                             switch event {
                             case .stage(let text): stage = text; progress = nil

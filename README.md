@@ -23,7 +23,7 @@ the LiveRadio widget extension. Sign the app and widget with the same team.
 2. Boot the Pi on a trusted network with internet access. Keep the iPhone on
    the same network and grant the app local network access. Allow a few
    minutes for first boot. The Pi needs Python 3, sudo and 512 MB free storage.
-3. In **Wi-Fi → Install on Raspberry Pi**, enter the Imager username and tap
+3. In **Wi-Fi → Install or Update Raspberry Pi Server**, enter the Imager username and tap
    **Find Raspberry Pi**. Use `dewalt.local` or the Pi's IPv4 address. Confirm
    the SSH fingerprint belongs to your Pi. The app remembers the fingerprint
    for future installs and asks separately if the key changes.
@@ -47,6 +47,20 @@ server files. Installed OS packages remain. After a network interruption,
 reconnect and retry. If the Pi cannot be found, try its IPv4 address from
 your router. For custom ports, SSH keys only or a manually managed service,
 use **Manual installation** and the [deployment guide](../dewalt-sound-server/README.md).
+
+### Install a published server update
+
+Go to **Settings → Connect via → Wi-Fi → Install or Update Raspberry Pi Server**. Tap
+**Check for server updates** to fetch the latest stable release from
+[vdkdamian/dewalt-sound-server](https://github.com/vdkdamian/dewalt-sound-server/releases).
+Review the selected tag before confirming SSH installation. The app does not
+compare versions or prevent a downgrade. Keep **Bundled with app** selected
+to use the built-in version without a GitHub download.
+
+The app accepts the ARM64 executable from that repository only. It checks the
+asset size and GitHub-provided SHA-256 before upload. This trusts the repository
+and GitHub release metadata. The installer and service definitions stay bundled
+with the app. A failed download stops installation.
 
 ### Rebuild the bundled ARM64 server
 

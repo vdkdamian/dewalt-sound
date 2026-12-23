@@ -7,8 +7,8 @@ struct Payload: Sendable {
     let size: Int
     let command: String
 
-    init(installerScript: String? = nil) throws {
-        binary = try PiInstaller.resource("server-arm64.gz")
+    init(installerScript: String? = nil, download: URL? = nil, checksum: String? = nil) throws {
+        binary = try download ?? PiInstaller.resource("server-arm64.gz")
         size = try binary.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
         guard size > 0 else { throw PiFailure("The bundled server package is empty.") }
         func text(_ name: String) throws -> String {
@@ -16,7 +16,7 @@ struct Payload: Sendable {
         }
         let manifest: [String: String] = [
             "size": String(size),
-            "checksum": try text("server.sha256").trimmingCharacters(in: .whitespacesAndNewlines),
+            "checksum": try checksum ?? text("server.sha256").trimmingCharacters(in: .whitespacesAndNewlines),
             "unit": try text("dewalt-sound-server.service"),
             "avahi": try text("dewalt-sound.service")
         ]
