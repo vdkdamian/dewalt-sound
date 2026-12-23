@@ -22,6 +22,11 @@ final class ServerReleaseTests: XCTestCase {
         XCTAssertThrowsError(try release.verify(path))
     }
 
+    func testAcceptsTagWithoutPrefix() throws {
+        let data = Data(metadata.replacingOccurrences(of: "v1.2.3", with: "1.2.3").utf8)
+        XCTAssertEqual(try ServerRelease(metadata: data).version, "1.2.3")
+    }
+
     func testRejectsUnexpectedOriginsVersionsAndDigests() {
         for (old, new) in [("github.com", "example.org"), ("v1.2.3", "dev"), ("sha256:", "md5:"),
                            ("false", "true"), ("server-arm64.gz", "install.py")] {
