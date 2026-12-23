@@ -131,12 +131,16 @@ extension PiInstaller {
         try await run(password: nil, expected: nil, payload: nil, progress: { _ in })
     }
 
-    public func install(password: String, fingerprint: String,
+    public func install(password: String, fingerprint: String, release: ServerRelease? = nil,
                         progress: @escaping @Sendable (InstallationEvent) -> Void) async throws -> String {
         guard !password.isEmpty, !password.contains(where: { $0.isNewline }) else {
             throw PiFailure("Enter the password set in Raspberry Pi Imager.")
         }
-        let payload = try Payload()
+        if let release { progress(.stage("Downloading and verifying " + release.version)) }
+        let download = try await release?.download()
+        defer { if let download { try? FileManager.default.removeItem(at: download) } }
+        try Task.checkCancellation()
+        let payload = try Payload(download: download, checksum: release?.checksum)
         return try await run(password: password, expected: fingerprint, payload: payload, progress: progress)
     }
 

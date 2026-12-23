@@ -142,10 +142,10 @@ struct ConnectionSetup: View {
             NavigationLink {
                 PiSetup(controller: controller, finish: finish)
             } label: {
-                Label("Install on Raspberry Pi", systemImage: "desktopcomputer.and.arrow.down")
+                Label("Install or Update Raspberry Pi Server", systemImage: "desktopcomputer.and.arrow.down")
             }
         } footer: {
-            Text("New Pi Zero 2 W? Install the server directly over SSH.")
+            Text("Install the bundled version or choose a published GitHub release over SSH.")
         }
         Section("Nearby Servers") {
             if servers.hosts.isEmpty {
