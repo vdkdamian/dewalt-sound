@@ -157,9 +157,8 @@ struct ContentView: View {
                     .font(.subheadline).lineLimit(2).padding(.horizontal)
             }.buttonStyle(.plain)
         } else if let broadcast = controller.broadcast {
-            let track = playback.track
-            let current = track?.station == broadcast.station && track?.source == broadcast.source
-            Player(track: current ? track ?? broadcast : broadcast, controller: controller, perform: perform, expanded: $expanded)
+            let track = playback.track.flatMap { $0.isSameStation(as: broadcast) ? $0 : nil }
+            Player(track: track ?? broadcast, controller: controller, perform: perform, expanded: $expanded)
         }
     }
 

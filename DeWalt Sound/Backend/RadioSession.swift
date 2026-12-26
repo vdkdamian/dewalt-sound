@@ -37,6 +37,7 @@ final class RadioSession {
         case "wifi":
             do {
                 let address = defaults.string(forKey: "address") ?? ""
+                TokenStore.allowWhileLocked(address)
                 server = try RadioServer(address: address, token: TokenStore.read(address))
                 try await refresh(validate: true)
             } catch { networkError = error.localizedDescription }

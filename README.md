@@ -90,8 +90,16 @@ delay and regional feeds can differ. Other sources show station, frequency
 or input. No audio is uploaded.
 
 Wi-Fi FM and DAB start a Live Activity when enabled in Settings. Tapping
-it opens the player. Enable Push Notifications on the app identifier for
-device signing. Without the server's optional APNs setup, updates rely
-on foreground execution and are marked stale after five minutes. See the
+it opens the player. It shows the volume, the radio's battery and, when the
+station feed reports the length, the progress of the song. Its buttons step
+through the radio's favorites, change the volume by two and turn the radio
+off. They also work while the iPhone is locked, so the API token is readable
+after the first unlock since a restart. The iPhone must be able to reach the
+server. If the radio does not answer, the activity shows a clock.
+
+Enable Push Notifications on the app identifier for device signing. Without
+the server's optional APNs setup, updates rely on foreground execution or a
+button press and are marked stale after five minutes. Pushes from a server
+older than 1.2.0 hide the volume, battery and favorite buttons. See the
 server README for the required credentials. Verify pushes on a physical
 iPhone with the correct sandbox or production profile.

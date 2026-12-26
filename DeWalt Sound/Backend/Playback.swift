@@ -10,14 +10,7 @@ extension RadioSession {
         guard radioStateIsLive, connectionState == .authorized, state.isPoweredOn != false,
               let source = state.status?.source, source != .off else { return nil }
         switch source {
-        case .fm:
-            guard let fm = state.currentFMStation else { return nil }
-            let name = fm.name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            return NowPlaying(station: name.isEmpty ? fm.formattedFrequency : name, source: "FM")
-        case .dab:
-            guard let dab = state.currentDABStation else { return nil }
-            let name = dab.name.trimmingCharacters(in: .whitespacesAndNewlines)
-            return NowPlaying(station: name.isEmpty ? "Station \(dab.stationIndex)" : name, source: "DAB")
+        case .fm, .dab: return state.nowPlaying
         default: return NowPlaying(station: source.title, source: connectedRadio?.name ?? "DEWALT")
         }
     }
@@ -35,8 +28,14 @@ final class Playback {
     #endif
 
     func follow(_ broadcast: NowPlaying?, server: RadioServer?, enabled: Bool) async {
-        track = broadcast
+        // A new volume or battery level restarts this for the same station. Keep the song visible.
+        if let broadcast, let track, track.isSameStation(as: broadcast) {
+            self.track = track.with(radio: broadcast)
+        } else {
+            track = broadcast
+        }
         #if os(iOS)
+        if let activity, activity.id == RadioRemote.endedActivity { await end() }
         let live = enabled && server != nil && ["FM", "DAB"].contains(broadcast?.source ?? "")
         for existing in Activity<RadioAttributes>.activities {
             if live, existing.attributes.server == server?.origin.absoluteString, activity == nil {
@@ -51,7 +50,7 @@ final class Playback {
         #endif
         guard let broadcast else { return }
         while !Task.isCancelled {
-            let value = await playlist.current(station: broadcast.station, source: broadcast.source)
+            let value = await playlist.current(broadcast)
             guard !Task.isCancelled else { return }
             track = value
             #if os(iOS)
