@@ -96,9 +96,7 @@ enum RadioRemote {
                 $0.activityState == .active || $0.activityState == .stale
             }) else { return }
             do {
-                let address = activity.attributes.server
-                let server = try RadioServer(address: address, token: TokenStore.read(address))
-                await show(try await press(server), in: activity)
+                await show(try await press(RadioServer(saved: activity.attributes.server)), in: activity)
             } catch {
                 // The radio did not answer. Marking the activity as stale shows that on the Lock Screen.
                 await activity.update(ActivityContent(state: activity.content.state, staleDate: Date()))

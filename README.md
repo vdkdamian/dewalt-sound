@@ -80,6 +80,17 @@ server connection. Disconnecting the server's radio affects all clients.
 The app polls the snapshot in the foreground. Wi-Fi controls the radio,
 it does not stream the audio to the phone.
 
+### Control the radio away from home
+
+1. Update the Raspberry Pi server to a version with remote access (1.3.0 or later).
+2. At home, open **Settings → Remote Access**, enter the relay address and tap **Pair This Device**.
+
+The app then uses the home network when the server answers there and the relay otherwise. This also
+applies to the buttons of the Live Activity. Commands are encrypted between the iPhone and the Pi.
+The key is stored in the Keychain of this device only. Devices can be removed on the same screen
+while at home. See the [server README](../dewalt-sound-server/README.md#remote-access) for the relay
+and what it can see.
+
 ## Now playing
 
 Tap the player above the tab bar for volume. FM and DAB supply station
