@@ -3,7 +3,7 @@ import XCTest
 
 final class InstallerTests: XCTestCase {
     func testAddresses() throws {
-        XCTAssertEqual(try PiInstaller(host: " Pi.local ", username: "damian").host, "pi.local")
+        XCTAssertEqual(try PiInstaller(host: " Pi.local ", username: "pi").host, "pi.local")
         for host in ["", "http://host", "example.com:22", "pi/abc", "-abc", "pi local"] {
             XCTAssertThrowsError(try PiInstaller(host: host, username: "pi"))
         }

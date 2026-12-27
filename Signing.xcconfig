@@ -1,0 +1,8 @@
+// Signing settings of the app and the LiveRadio extension.
+// Do not put your own values here. Create Signing.local.xcconfig next to this
+// file (Git ignores it) and set DEVELOPMENT_TEAM and APP_BUNDLE_IDENTIFIER there.
+
+DEVELOPMENT_TEAM =
+APP_BUNDLE_IDENTIFIER = com.example.DeWaltSound
+
+#include? "Signing.local.xcconfig"
