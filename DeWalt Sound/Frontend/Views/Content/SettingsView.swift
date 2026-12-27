@@ -28,6 +28,10 @@ struct SettingsView: View {
                     }
                     Text(server.origin.absoluteString).foregroundStyle(.secondary)
                     if let error = controller.networkError { Text(error).foregroundStyle(.red) }
+                    if server.remote != nil, controller.networkError == nil {
+                        LabeledContent("Reached", value: controller.away ? "Away from home" : "At home")
+                    }
+                    NavigationLink("Remote Access") { RemoteAccessView(controller: controller) }
                     #if os(iOS)
                     Toggle("Live Activities", isOn: $liveActivities)
                     Text(playback.activityStatus ?? "Show FM and DAB on the Lock Screen and Dynamic Island.")
