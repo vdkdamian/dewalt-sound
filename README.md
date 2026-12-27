@@ -1,7 +1,7 @@
 # DeWalt Sound
 
-Open `DeWalt Sound.xcodeproj` in Xcode 27 with the matching checkout of
-`../dewalt-sound-kit`. Build the **DeWalt Sound** scheme. On iOS it embeds
+Open `DeWalt Sound.xcodeproj` in Xcode 27. Xcode fetches
+[dewalt-sound-kit](https://github.com/vdkdamian/dewalt-sound-kit) from GitHub. Build the **DeWalt Sound** scheme. On iOS it embeds
 the LiveRadio widget extension. The simulator needs no signing settings.
 
 To run on a device, create `Signing.local.xcconfig` next to `Signing.xcconfig`
