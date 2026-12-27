@@ -38,6 +38,7 @@
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* DeWalt Sound.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "DeWalt Sound.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		DC0000000000000000000003 /* LiveRadio.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; path = LiveRadio.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DE0000000000000000000001 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -78,6 +79,7 @@
 		000000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				DE0000000000000000000001 /* Signing.xcconfig */,
 				DC0000000000000000000001 /* Shared */,
 				DC0000000000000000000002 /* LiveRadio */,
 				000000000000000000000010 /* DeWalt Sound */,
@@ -217,6 +219,7 @@
 /* Begin XCBuildConfiguration section */
 		000000000000000011000000 /* Debug configuration for PBXProject "DeWalt Sound" */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = DE0000000000000000000001 /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -287,6 +290,7 @@
 		};
 		000000000000000012000000 /* Release configuration for PBXProject "DeWalt Sound" */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = DE0000000000000000000001 /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -355,7 +359,6 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 11003;
-				DEVELOPMENT_TEAM = KV83W93LTV;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
@@ -378,7 +381,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MARKETING_VERSION = 1.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.novem.DeWaltSound;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -401,7 +404,6 @@
 				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 11003;
-				DEVELOPMENT_TEAM = KV83W93LTV;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
 				ENABLE_PREVIEWS = YES;
@@ -424,7 +426,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MARKETING_VERSION = 1.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.novem.DeWaltSound;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -445,7 +447,6 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 11003;
-				DEVELOPMENT_TEAM = KV83W93LTV;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LiveInfo.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "DeWalt Sound";
@@ -455,7 +456,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.novem.DeWaltSound.LiveRadio;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER).LiveRadio";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
@@ -471,7 +472,6 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 11003;
-				DEVELOPMENT_TEAM = KV83W93LTV;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = LiveInfo.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "DeWalt Sound";
@@ -481,7 +481,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.novem.DeWaltSound.LiveRadio;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER).LiveRadio";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;

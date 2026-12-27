@@ -2,7 +2,21 @@
 
 Open `DeWalt Sound.xcodeproj` in Xcode 27 with the matching checkout of
 `../dewalt-sound-kit`. Build the **DeWalt Sound** scheme. On iOS it embeds
-the LiveRadio widget extension. Sign the app and widget with the same team.
+the LiveRadio widget extension. The simulator needs no signing settings.
+
+To run on a device, create `Signing.local.xcconfig` next to `Signing.xcconfig`
+with your own team and bundle identifier. Git ignores this file, and the app
+and widget both use it:
+
+```
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+APP_BUNDLE_IDENTIFIER = com.yourname.DeWaltSound
+```
+
+Set these in the file, not under **Signing & Capabilities**, because Xcode
+writes changes made there to the shared project. Background Live Activity
+updates also need the server to use the same identifier. See the APNs section
+of the [server README](../dewalt-sound-server/README.md).
 
 ## First connection
 
