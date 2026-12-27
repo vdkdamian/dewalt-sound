@@ -31,6 +31,7 @@ struct ContentView: View {
     private struct PlaybackKey: Equatable {
         let broadcast: NowPlaying?
         let server: URL?
+        let device: UUID?
         let enabled: Bool
         let active: Bool
     }
@@ -90,7 +91,7 @@ struct ContentView: View {
             if phase == .active && restored { await controller.monitor() }
         }
         .task(id: PlaybackKey(broadcast: controller.broadcast, server: controller.server?.origin,
-                              enabled: liveActivities, active: phase == .active && restored)) {
+                              device: controller.server?.remote?.device, enabled: liveActivities, active: phase == .active && restored)) {
             guard phase == .active, restored else { return }
             await playback.follow(controller.broadcast, server: controller.server, enabled: liveActivities)
         }

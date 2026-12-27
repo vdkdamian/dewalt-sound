@@ -10,6 +10,8 @@ final class RadioSession {
     private var revision = 0
     private(set) var networkError: String?
     private(set) var switching = false
+    /// The server answered through the relay instead of on the home network.
+    private(set) var away = false
     var lastError: String?
     var wifi: Bool { server != nil }
     var configured: Bool { wifi || bluetooth != nil }
@@ -38,7 +40,7 @@ final class RadioSession {
             do {
                 let address = defaults.string(forKey: "address") ?? ""
                 TokenStore.allowWhileLocked(address)
-                server = try RadioServer(address: address, token: TokenStore.read(address))
+                server = try RadioServer(saved: address)
                 try await refresh(validate: true)
             } catch { networkError = error.localizedDescription }
         case "bluetooth": bluetooth = RadioBluetoothController()
@@ -67,9 +69,9 @@ final class RadioSession {
         guard !switching else { return }
         switching = true
         defer { switching = false }
-        let client = try RadioServer(address: address, token: token)
+        let origin = try RadioServer.endpoint(address).absoluteString
+        let client = try RadioServer(address: origin, token: token, remote: PairingStore.read(origin))
         var value = try await client.snapshot(validate: true)
-        let origin = client.origin.absoluteString
         try TokenStore.save(token, for: origin)
         if let bluetooth { await bluetooth.disconnect() }
         self.bluetooth = nil
@@ -87,13 +89,47 @@ final class RadioSession {
         }
     }
 
+    /// Pairing replaces the key of this device, so remove its previous one from the server as well.
+    func enableRemoteAccess(relay: URL, name: String) async throws {
+        guard let server else { return }
+        let pairing = try await server.pair(relay: relay, name: name)
+        let address = server.origin.absoluteString
+        do { try PairingStore.save(pairing, for: address) }
+        catch {
+            _ = try? await server.unpair(pairing.device)
+            throw error
+        }
+        if let previous = server.remote { _ = try? await server.unpair(previous.device) }
+        try replace(server)
+    }
+
+    func removeRemoteAccess(for device: UUID) async throws -> RemoteStatus? {
+        guard let server else { return nil }
+        let status = try await server.unpair(device)
+        if server.remote?.device == device {
+            try PairingStore.save(nil, for: server.origin.absoluteString)
+            try replace(server)
+        }
+        return status
+    }
+
+    /// Continues with the same server and the pairing that is saved now.
+    private func replace(_ current: RadioServer) throws {
+        guard server === current else { return }
+        revision += 1
+        server = try RadioServer(saved: current.origin.absoluteString)
+        away = false
+    }
+
     func refresh(validate: Bool = false) async throws {
         guard let server else { return }
         let ticket = revision
         let value = try await server.snapshot(validate: validate)
         let devices = value.connectionState == .scanning ? try await server.radios() : nearby
+        let route = await server.route
         guard server === self.server, revision == ticket, !Task.isCancelled else { return }
         snapshot = value
+        away = route == .remote
         nearby = devices
         networkError = nil
     }
@@ -102,7 +138,9 @@ final class RadioSession {
         while let server, !Task.isCancelled {
             do { try await refresh(validate: networkError != nil) }
             catch {
-                guard !Task.isCancelled, self.server === server else { return }
+                guard !Task.isCancelled else { return }
+                // Pairing replaces the server object while this loop runs.
+                guard self.server === server else { continue }
                 networkError = error.localizedDescription
             }
             try? await Task.sleep(for: .seconds(networkError != nil ? 5 : connectionState == .authorized ? 2 : 1))
