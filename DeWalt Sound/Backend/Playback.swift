@@ -79,6 +79,9 @@ final class Playback {
             activityStatus = "Allow Live Activities in iOS Settings."
             return
         }
+        // The last read can be older than a tap on the volume bar.
+        var value = value
+        if let tapped = RadioRemote.tappedVolume { value.volume = tapped }
         let content = ActivityContent(state: value, staleDate: Date().addingTimeInterval(300))
         do {
             if activity == nil {

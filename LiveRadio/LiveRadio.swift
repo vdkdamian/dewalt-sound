@@ -5,6 +5,26 @@ import SwiftUI
 import WidgetKit
 
 @main
+struct RadioWidgets: WidgetBundle {
+    var body: some Widget {
+        LiveRadio()
+        PowerControl()
+    }
+}
+
+/// Added by the user in Control Center, on the Lock Screen or to the Action button.
+struct PowerControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "RadioPower") {
+            ControlWidgetButton(action: ToggleRadioPower()) {
+                Label("Radio On/Off", systemImage: "power")
+            }
+        }
+        .displayName("Radio On/Off")
+        .description("Turns the radio on or off over Wi-Fi.")
+    }
+}
+
 struct LiveRadio: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: RadioAttributes.self) { context in
@@ -26,7 +46,7 @@ struct LiveRadio: Widget {
                     Status(state: context.state, isStale: context.isStale)
                 }
                 SongProgress(state: context.state)
-                Controls(state: context.state)
+                VolumeBar(volume: context.state.volume)
             }
             .padding(14).foregroundStyle(.white)
             .widgetURL(URL(string: "dewalt-sound://player"))
@@ -46,7 +66,7 @@ struct LiveRadio: Widget {
                             Text(context.state.detail).font(.subheadline).foregroundStyle(.secondary)
                         }.lineLimit(1)
                         SongProgress(state: context.state)
-                        Controls(state: context.state)
+                        VolumeBar(volume: context.state.volume)
                     }
                 }
             } compactLeading: {
@@ -66,6 +86,19 @@ private struct Status: View {
     let isStale: Bool
 
     var body: some View {
+        VStack(alignment: .trailing, spacing: 2) {
+            connection
+            if let volume = state.volume {
+                Text("Volume \(volume)")
+                    .font(.caption.bold()).monospacedDigit()
+                    .contentTransition(.numericText(value: Double(volume)))
+            }
+        }
+        .lineLimit(1)
+        .fixedSize()
+    }
+
+    @ViewBuilder private var connection: some View {
         if isStale {
             Image(systemName: "clock").accessibilityLabel("Not up to date")
         } else if let battery = state.battery {
@@ -107,37 +140,45 @@ private struct SongProgress: View {
     }
 }
 
-private struct Controls: View {
-    let state: NowPlaying
+/// Live Activities do not support a slider. Each tenth of this bar is a button that sets its volume at once.
+private struct VolumeBar: View {
+    let volume: Int?
+    private static let maximum = 31
+    private static let parts = 10
 
     var body: some View {
-        HStack(spacing: 8) {
-            if state.canSkip == true {
-                button(StepFavorite(forward: false), "backward.fill", "Previous favorite")
-                button(StepFavorite(forward: true), "forward.fill", "Next favorite")
+        HStack(spacing: 6) {
+            step(-1, "speaker.minus.fill", "Volume down")
+            HStack(spacing: 0) {
+                ForEach(1...Self.parts, id: \.self) { part in
+                    let target = Int((Double(part * Self.maximum) / Double(Self.parts)).rounded())
+                    Button(intent: SetVolume(volume: target)) {
+                        Color.clear
+                            .overlay(alignment: .trailing) {
+                                if part < Self.parts { Color.gray.opacity(0.5).frame(width: 1) }
+                            }
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Set volume to \(target)")
+                }
             }
-            Spacer(minLength: 0)
-            button(ChangeVolume(steps: -2), "speaker.minus.fill", "Volume down")
-            if let volume = state.volume {
-                Text("\(volume)")
-                    .font(.subheadline.bold()).monospacedDigit()
-                    .frame(minWidth: 22)
-                    .contentTransition(.numericText(value: Double(volume)))
-                    .accessibilityLabel("Volume \(volume)")
+            .background {
+                Color.white.opacity(0.18)
+                Color.white.scaleEffect(x: Double(volume ?? 0) / Double(Self.maximum), anchor: .leading)
             }
-            button(ChangeVolume(steps: 2), "speaker.plus.fill", "Volume up")
-            Spacer(minLength: 0)
-            button(TurnOffRadio(), "power", "Turn off radio")
+            .clipShape(.rect(cornerRadius: 13))
+            step(1, "speaker.plus.fill", "Volume up")
         }
+        .frame(height: 40)
     }
 
-    private func button(_ intent: some LiveActivityIntent, _ symbol: String, _ label: LocalizedStringKey) -> some View {
-        Button(intent: intent) {
+    private func step(_ steps: Int, _ symbol: String, _ label: LocalizedStringKey) -> some View {
+        Button(intent: ChangeVolume(steps: steps)) {
             Image(systemName: symbol)
                 .font(.subheadline.bold())
-                .frame(width: 40, height: 32)
-                .background(.white.opacity(0.15), in: .capsule)
-                .contentShape(.capsule)
+                .frame(width: 32, height: 40)
+                .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(label)

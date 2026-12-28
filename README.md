@@ -116,15 +116,21 @@ or input. No audio is uploaded.
 
 Wi-Fi FM and DAB start a Live Activity when enabled in Settings. Tapping
 it opens the player. It shows the volume, the radio's battery and, when the
-station feed reports the length, the progress of the song. Its buttons step
-through the radio's favorites, change the volume by two and turn the radio
-off. They also work while the iPhone is locked, so the API token is readable
+station feed reports the length, the progress of the song. Tap a part of the
+volume bar to set that volume, or a speaker to change it by one. The bar shows
+a tap at once and returns to the previous volume if the radio does not answer.
+The activity then also shows a clock.
+
+For a power button, add **Radio On/Off** to Control Center. It asks the radio
+whether it is on and switches it, so it needs the Wi-Fi connection too.
+
+These buttons also work while the iPhone is locked, so the API token is readable
 after the first unlock since a restart. The iPhone must be able to reach the
-server. If the radio does not answer, the activity shows a clock.
+server.
 
 Enable Push Notifications on the app identifier for device signing. Without
 the server's optional APNs setup, updates rely on foreground execution or a
 button press and are marked stale after five minutes. Pushes from a server
-older than 1.2.0 hide the volume, battery and favorite buttons. See the
+older than 1.2.0 hide the volume and battery. See the
 server README for the required credentials. Verify pushes on a physical
 iPhone with the correct sandbox or production profile.
