@@ -27,6 +27,13 @@ nonisolated enum PairingStore {
             kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly]
         let status = SecItemAdd(query(address).merging(fields) { _, value in value } as CFDictionary, nil)
         guard status == errSecSuccess else { throw NSError(domain: NSOSStatusErrorDomain, code: Int(status)) }
+        share(address)
+    }
+
+    /// Lets the widgets reach the server away from home. Keys saved by version 1.3 or earlier were only readable by the app.
+    static func share(_ address: String) {
+        guard let group = RadioShare.group else { return }
+        SecItemUpdate(query(address) as CFDictionary, [kSecAttrAccessGroup as String: group] as CFDictionary)
     }
 }
 

@@ -26,5 +26,7 @@
 	<string>Discover and control your DeWalt Sound server on Wi-Fi.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
+	<key>RadioGroup</key>
+	<string>group.$(APP_BUNDLE_IDENTIFIER)</string>
 </dict>
 </plist>

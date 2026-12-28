@@ -121,10 +121,23 @@ volume bar to set that volume, or a speaker to change it by one. The bar shows
 a tap at once and returns to the previous volume if the radio does not answer.
 The activity then also shows a clock.
 
-For a power button, add **Radio On/Off** to Control Center. It asks the radio
-whether it is on and switches it, so it needs the Wi-Fi connection too.
+### Controls and Lock Screen widgets
 
-These buttons also work while the iPhone is locked, so the API token is readable
+These need the Wi-Fi mode and also work without a Live Activity. Open the app once after installing or updating it.
+
+- **Controls**: Radio On/Off, Next Favorite, Radio Louder and Radio Quieter. Add them to Control Center,
+  the bottom corners of the Lock Screen or the Action button. Louder and Quieter change the volume by two.
+- **Lock Screen widgets**: Now Playing as the line of text at the top or as the wide widget, and
+  round widgets for the volume and the battery of the radio.
+
+iOS limits how often widgets update. They follow the app and the controls, and otherwise ask the server
+about every fifteen minutes. A change made on the radio itself can therefore show later, also on the power
+control. A song is replaced by the station when it ends.
+
+The app and the extension share the server address and the remote access key through the app group
+`group.` followed by your bundle identifier. With automatic signing, Xcode registers it on the first device build.
+
+The buttons and controls also work while the iPhone is locked, so the API token is readable
 after the first unlock since a restart. The iPhone must be able to reach the
 server.
 

@@ -40,10 +40,13 @@ final class RadioSession {
             do {
                 let address = defaults.string(forKey: "address") ?? ""
                 TokenStore.allowWhileLocked(address)
+                RadioShare.use(address)
                 server = try RadioServer(saved: address)
                 try await refresh(validate: true)
             } catch { networkError = error.localizedDescription }
-        case "bluetooth": bluetooth = RadioBluetoothController()
+        case "bluetooth":
+            RadioShare.use(nil)
+            bluetooth = RadioBluetoothController()
         default: break
         }
     }
@@ -63,6 +66,7 @@ final class RadioSession {
         clearLastError()
         bluetooth = RadioBluetoothController()
         UserDefaults.standard.set("bluetooth", forKey: "mode")
+        RadioShare.use(nil)
     }
 
     func useServer(address: String, token: String) async throws {
@@ -83,6 +87,7 @@ final class RadioSession {
         clearLastError()
         UserDefaults.standard.set(origin, forKey: "address")
         UserDefaults.standard.set("wifi", forKey: "mode")
+        RadioShare.use(origin)
         if value.shouldResume {
             value = try await client.command("radio/reconnect", [String:Int]())
             if server === client { snapshot = value }
