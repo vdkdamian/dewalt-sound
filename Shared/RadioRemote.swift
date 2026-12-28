@@ -66,7 +66,7 @@ enum RadioRemote {
         }
     }
 
-    private static func clamped(_ volume: Int) -> Int { min(max(volume, 0), 31) }
+    nonisolated private static func clamped(_ volume: Int) -> Int { min(max(volume, 0), 31) }
 
     private static var waiting: VolumeChange?
     private static var sending: Task<Void, Never>?
