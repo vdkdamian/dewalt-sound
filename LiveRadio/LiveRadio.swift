@@ -86,19 +86,6 @@ private struct Status: View {
     let isStale: Bool
 
     var body: some View {
-        VStack(alignment: .trailing, spacing: 2) {
-            connection
-            if let volume = state.volume {
-                Text("Volume \(volume)")
-                    .font(.caption.bold()).monospacedDigit()
-                    .contentTransition(.numericText(value: Double(volume)))
-            }
-        }
-        .lineLimit(1)
-        .fixedSize()
-    }
-
-    @ViewBuilder private var connection: some View {
         if isStale {
             Image(systemName: "clock").accessibilityLabel("Not up to date")
         } else if let battery = state.battery {
@@ -168,6 +155,8 @@ private struct VolumeBar: View {
                 Color.white.scaleEffect(x: Double(volume ?? 0) / Double(Self.maximum), anchor: .leading)
             }
             .clipShape(.rect(cornerRadius: 13))
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(volume.map { "Volume \($0) of \(Self.maximum)" } ?? "Volume")
             step(1, "speaker.plus.fill", "Volume up")
         }
         .frame(height: 40)
