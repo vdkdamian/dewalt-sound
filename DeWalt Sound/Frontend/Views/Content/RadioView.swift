@@ -15,20 +15,37 @@ struct RadioView: View {
     @State private var draftFrequency = 9_870.0
     @State private var isEditingFrequency = false
 
-    private var source: RadioSource? { controller.radioState.status?.source }
+    private var source: RadioSource? {
+        controller.isPoweredOn == false ? .off : controller.radioState.status?.source
+    }
     private var canControl: Bool { controller.connectionState == .authorized }
-    private var isPoweredOn: Bool {
-        controller.radioState.isPoweredOn ?? (source != nil && source != .off)
+    private var isPoweredOn: Bool { controller.isPoweredOn == true }
+    private var nowPlayingTitle: String { controller.radioStateIsLive ? "Now Playing" : "Last Played" }
+
+    private var staleMessage: String {
+        if controller.networkError != nil { return "The server cannot be reached, so it is unknown whether the radio is on." }
+        return switch controller.connectionState {
+        case .disconnected, .scanning, .connecting: "Not connected to the radio. It may be off or out of range."
+        case .authorized: "Waiting for the radio to report its state."
+        default: "Not connected to the radio."
+        }
     }
 
     var body: some View {
         List {
             if !controller.radioStateIsLive, hasLastKnownState {
                 Section {
-                    Label(
-                        "Showing the last information received from the radio.",
-                        systemImage: "clock.arrow.circlepath"
-                    )
+                    Label {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(staleMessage)
+                            if let date = controller.radioStateDate {
+                                Text("Last information: \(date.formatted(.relative(presentation: .named)))")
+                                    .font(.caption)
+                            }
+                        }
+                    } icon: {
+                        Image(systemName: "clock.arrow.circlepath")
+                    }
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 }
@@ -139,7 +156,7 @@ struct RadioView: View {
 
     @ViewBuilder
     private var dabContent: some View {
-        Section("Now Playing") {
+        Section(nowPlayingTitle) {
             HStack(spacing: 14) {
                 Image(systemName: "antenna.radiowaves.left.and.right")
                     .font(.title2.bold())
@@ -215,7 +232,7 @@ struct RadioView: View {
 
     @ViewBuilder
     private var fmContent: some View {
-        Section("Now Playing") {
+        Section(nowPlayingTitle) {
             HStack(spacing: 14) {
                 Image(systemName: "antenna.radiowaves.left.and.right")
                     .font(.title2.bold())

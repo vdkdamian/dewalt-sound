@@ -21,6 +21,12 @@ final class RadioSession {
     var lastKnownRadio: DiscoveredRadio? { bluetooth?.lastKnownRadio }
     var discoveredRadios: [DiscoveredRadio] { bluetooth?.discoveredRadios ?? nearby }
     var radioStateIsLive: Bool { bluetooth?.radioStateIsLive ?? (networkError == nil && snapshot?.stateIsLive == true) }
+    /// Nil when unknown. The last known state can be wrong as soon as the radio is out of reach.
+    var isPoweredOn: Bool? {
+        guard radioStateIsLive, connectionState == .authorized else { return nil }
+        return radioState.isPoweredOn ?? radioState.status?.source.map { $0 != .off }
+    }
+    var radioStateDate: Date? { bluetooth?.radioStateDate ?? snapshot?.stateDate }
     var radioState: RadioState { bluetooth?.radioState ?? snapshot?.radioState ?? RadioState() }
     var model: String? { snapshot?.model ?? radioState.modelIdentifier }
     var firmware: String? { snapshot?.firmware ?? radioState.firmwareVersionIdentifier }
