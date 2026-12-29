@@ -50,14 +50,14 @@ struct SettingsView: View {
                     LabeledContent("Firmware identifier", value: firmware)
                 }
                 LabeledContent("Connection", value: controller.connectionState.description)
-                if let power = controller.radioState.isPoweredOn {
+                if let power = controller.isPoweredOn {
                     LabeledContent("Power", value: power ? "On" : "Off")
                 }
                 if let status = controller.radioState.status {
                     LabeledContent("Battery level", value: "\(status.batteryLevel)%")
                 }
                 if !controller.radioStateIsLive,
-                   controller.radioState.status != nil || controller.radioState.isPoweredOn != nil {
+                   controller.radioState.status != nil {
                     Label("Device values are from the last connection.", systemImage: "clock")
                         .font(.caption)
                         .foregroundStyle(.secondary)

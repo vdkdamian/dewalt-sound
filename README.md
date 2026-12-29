@@ -94,6 +94,9 @@ server connection. Disconnecting the server's radio affects all clients.
 The app polls the snapshot in the foreground. Wi-Fi controls the radio,
 it does not stream the audio to the phone.
 
+Without a connection to the radio, the app cannot know whether it is on. The power button is then gray and
+the app shows the last known station with the time of the last information.
+
 ### Control the radio away from home
 
 1. Update the Raspberry Pi server to a version with remote access (1.3.0 or later).
@@ -128,7 +131,9 @@ These need the Wi-Fi mode and also work without a Live Activity. Open the app on
 - **Controls**: Radio On/Off, Next Favorite, Radio Louder and Radio Quieter. Add them to Control Center,
   the bottom corners of the Lock Screen or the Action button. Louder and Quieter change the volume by two.
 - **Lock Screen widgets**: Now Playing as the line of text at the top or as the wide widget, and
-  round widgets for the volume and the battery of the radio.
+  round widgets for the volume and the battery of the radio. A power symbol means that the radio is off, or
+  that the server cannot find it. A crossed-out antenna means that the connection to the radio failed, and
+  crossed-out Wi-Fi that the server cannot be reached.
 
 iOS limits how often widgets update. They follow the app and the controls, and otherwise ask the server
 about every fifteen minutes. A change made on the radio itself can therefore show later, also on the power

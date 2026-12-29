@@ -14,7 +14,31 @@ enum RadioReader {
 
 struct RadioEntry: TimelineEntry {
     enum State {
-        case playing(NowPlaying), off, notConnected
+        case playing(NowPlaying), off
+        /// The server looks for the radio but cannot reach it, which usually means that it is off.
+        case away
+        /// The server has no working connection to the radio for another reason.
+        case notConnected
+        case noServer
+
+        var symbol: String {
+            switch self {
+            case .playing: "radio"
+            case .off, .away: "power"
+            case .notConnected: "antenna.radiowaves.left.and.right.slash"
+            case .noServer: "wifi.slash"
+            }
+        }
+
+        var message: LocalizedStringKey {
+            switch self {
+            case .playing: "Radio on"
+            case .off: "Radio off"
+            case .away: "Radio off or away"
+            case .notConnected: "Radio not connected"
+            case .noServer: "Server not reachable"
+            }
+        }
     }
 
     let date: Date
@@ -41,8 +65,9 @@ struct RadioTimeline: TimelineProvider {
     }
 
     private func entries() async -> [RadioEntry] {
-        guard let snapshot = try? await RadioReader.snapshot(), snapshot.isConnected else {
-            return [RadioEntry(date: .now, state: .notConnected)]
+        guard let snapshot = try? await RadioReader.snapshot() else { return [RadioEntry(date: .now, state: .noServer)] }
+        guard snapshot.isConnected else {
+            return [RadioEntry(date: .now, state: snapshot.radioIsAway ? .away : .notConnected)]
         }
         guard snapshot.isOn else { return [RadioEntry(date: .now, state: .off)] }
         let radio = snapshot.radioState
@@ -124,10 +149,8 @@ private struct NowPlayingView: View {
             }
             .lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
-        case .off:
-            Label("Radio off", systemImage: "radio")
-        case .notConnected:
-            Label("Radio not connected", systemImage: "wifi.slash")
+        default:
+            Label(state.message, systemImage: state.symbol)
         }
     }
 }
@@ -151,14 +174,10 @@ private struct RadioGauge: View {
         } else {
             ZStack {
                 AccessoryWidgetBackground()
-                Image(systemName: isOff ? "power" : "wifi.slash").font(.title3)
+                Image(systemName: state.symbol).font(.title3)
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(isOff ? "Radio off" : "Radio not connected")
+            .accessibilityLabel(state.message)
         }
-    }
-
-    private var isOff: Bool {
-        if case .off = state { true } else { false }
     }
 }
