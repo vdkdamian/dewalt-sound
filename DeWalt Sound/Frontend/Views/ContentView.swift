@@ -151,6 +151,8 @@ struct ContentView: View {
             if state == .authorized {
                 isDiscoveryPresented = false
                 authorizationCode = ""
+                // The radio is connected after all, so an earlier connection error no longer applies.
+                commandError = nil
             }
         }
     }
