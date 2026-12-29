@@ -95,6 +95,10 @@ struct ContentView: View {
             guard phase == .active, restored else { return }
             await playback.follow(controller.broadcast, server: controller.server, enabled: liveActivities)
         }
+        .onChange(of: phase) { previous, _ in
+            // Widgets and controls become visible when the app is left or Control Center opens over it.
+            if previous == .active { RadioShare.reloadWidgets() }
+        }
         .onOpenURL { url in
             if url.scheme == "dewalt-sound", url.host == "player" { expanded = true }
         }

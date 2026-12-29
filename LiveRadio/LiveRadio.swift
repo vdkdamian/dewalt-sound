@@ -8,20 +8,13 @@ import WidgetKit
 struct RadioWidgets: WidgetBundle {
     var body: some Widget {
         LiveRadio()
+        NowPlayingWidget()
+        VolumeWidget()
+        BatteryWidget()
         PowerControl()
-    }
-}
-
-/// Added by the user in Control Center, on the Lock Screen or to the Action button.
-struct PowerControl: ControlWidget {
-    var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "RadioPower") {
-            ControlWidgetButton(action: ToggleRadioPower()) {
-                Label("Radio On/Off", systemImage: "power")
-            }
-        }
-        .displayName("Radio On/Off")
-        .description("Turns the radio on or off over Wi-Fi.")
+        NextFavoriteControl()
+        VolumeUpControl()
+        VolumeDownControl()
     }
 }
 
