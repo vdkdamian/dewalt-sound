@@ -45,7 +45,7 @@ nonisolated struct ApplyVolumePreset: LiveActivityIntent {
     init(number: Int) { self.number = number }
 
     func perform() async throws -> some IntentResult {
-        try await RadioRemote.setVolume(VolumePresets.volume(number), restoreAfter: VolumePresets.restoreAfter)
+        try await RadioRemote.setVolume(VolumePresets.volume(number), restoreAfter: VolumePresets.restoreAfter(number))
         return .result()
     }
 }
