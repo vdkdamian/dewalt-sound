@@ -94,7 +94,7 @@ final class Playback {
             }
             guard let activity, activity.activityState == .active || activity.activityState == .stale else { return }
             if registration == nil {
-                activityStatus = "Updating while the app is open."
+                if activityStatus == nil { activityStatus = "Updating while the app is open." }
                 registration = Task {
                     if let token = activity.pushToken { await register(token, server) }
                     for await token in activity.pushTokenUpdates {
@@ -120,7 +120,13 @@ final class Playback {
             }
             subscription = (server, token)
             activityStatus = "Registered for background updates."
-        } catch { activityStatus = "Foreground updates only. " + error.localizedDescription }
+        } catch {
+            guard !Task.isCancelled else { return }
+            activityStatus = "Foreground updates only. " + error.localizedDescription
+            // The next round tries again, for example after the server was restarted.
+            registration?.cancel()
+            registration = nil
+        }
     }
     #endif
 }
