@@ -17,6 +17,10 @@ let package = Package(
             .product(name: "NIOPosix", package: "swift-nio"),
             .product(name: "Crypto", package: "swift-crypto"),
         ], resources: [.copy("ServerPayload")]),
-        .testTarget(name: "PiInstallerTests", dependencies: ["PiInstaller"]),
+        .testTarget(name: "PiInstallerTests", dependencies: [
+            "PiInstaller",
+            .product(name: "NIOEmbedded", package: "swift-nio"),
+            .product(name: "NIOSSH", package: "swift-nio-ssh"),
+        ]),
     ]
 )

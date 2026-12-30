@@ -1,3 +1,6 @@
+import NIOCore
+import NIOEmbedded
+import NIOSSH
 import XCTest
 @testable import PiInstaller
 
@@ -12,6 +15,24 @@ final class InstallerTests: XCTestCase {
 }
 
 extension InstallerTests {
+    /// SwiftNIO SSH passes the exit status on before output that arrived together with it.
+    func testExitStatusDoesNotOvertakeTheLastOutput() async throws {
+        let (stream, events) = Stream.makeStream()
+        let channel = EmbeddedChannel(handler: InstallerOutput(events: events, command: "install"))
+        channel.pipeline.fireUserInboundEventTriggered(SSHChannelRequestEvent.ExitStatus(exitStatus: 0))
+        try channel.writeInbound(SSHChannelData(type: .channel, data: .byteBuffer(ByteBuffer(string: "TOKEN abc\n"))))
+        _ = try channel.finish()
+        var received: [String] = []
+        for try await packet in stream {
+            switch packet {
+            case .line(let line, _): received.append(line)
+            case .exit(let status): received.append("exit \(status)")
+            case .key: XCTFail("Unexpected key")
+            }
+        }
+        XCTAssertEqual(received, ["TOKEN abc", "exit 0"])
+    }
+
     func testBundle() throws {
         let payload = try Payload()
         XCTAssertGreaterThan(payload.size, 1024 * 1024)

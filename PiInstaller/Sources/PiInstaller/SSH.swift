@@ -4,13 +4,13 @@ import NIOCore
 import NIOPosix
 import NIOSSH
 
-private enum Packet: Sendable {
+enum Packet: Sendable {
     case key(String)
     case line(String, Channel)
     case exit(Int)
 }
 
-private typealias Stream = AsyncThrowingStream<Packet, Error>
+typealias Stream = AsyncThrowingStream<Packet, Error>
 
 private final class Credentials: NIOSSHClientUserAuthenticationDelegate, NIOSSHClientServerAuthenticationDelegate {
     let username: String
@@ -72,11 +72,12 @@ private final class ConnectionErrors: ChannelInboundHandler {
     }
 }
 
-private final class InstallerOutput: ChannelInboundHandler {
+final class InstallerOutput: ChannelInboundHandler {
     typealias InboundIn = SSHChannelData
     private let events: Stream.Continuation
     private let command: String
     private var line: [UInt8] = []
+    private var exitStatus: Int?
 
     init(events: Stream.Continuation, command: String) {
         self.events = events
@@ -107,8 +108,8 @@ private final class InstallerOutput: ChannelInboundHandler {
 
     func userInboundEventTriggered(context: ChannelHandlerContext, event: Any) {
         if let status = event as? SSHChannelRequestEvent.ExitStatus {
-            events.yield(.exit(status.exitStatus))
-            events.finish()
+            // This can overtake the last output, which says what went wrong or that all is well. Wait for the close.
+            exitStatus = status.exitStatus
         } else if event is ChannelFailureEvent {
             events.finish(throwing: PiFailure("The Pi refused the installation command."))
         } else {
@@ -117,6 +118,7 @@ private final class InstallerOutput: ChannelInboundHandler {
     }
 
     func channelInactive(context: ChannelHandlerContext) {
+        if let exitStatus { events.yield(.exit(exitStatus)) }
         events.finish()
     }
 
