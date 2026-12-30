@@ -35,6 +35,21 @@ nonisolated struct ChangeVolume: LiveActivityIntent {
     }
 }
 
+/// The app reads the volume and the automatic return from its settings when the button is tapped.
+nonisolated struct ApplyVolumePreset: LiveActivityIntent {
+    static let title: LocalizedStringResource = "Apply Radio Volume Preset"
+    static let isDiscoverable: Bool = false
+    @Parameter(title: "Preset") var number: Int
+
+    init() {}
+    init(number: Int) { self.number = number }
+
+    func perform() async throws -> some IntentResult {
+        try await RadioRemote.setVolume(VolumePresets.volume(number), restoreAfter: VolumePresets.restoreAfter)
+        return .result()
+    }
+}
+
 nonisolated struct SetRadioPower: SetValueIntent, LiveActivityIntent {
     static let title: LocalizedStringResource = "Turn Radio On or Off"
     static let isDiscoverable: Bool = false
@@ -79,6 +94,8 @@ enum RadioRemote {
     private struct VolumeChange {
         var exact: Int?
         var steps = 0
+        /// Seconds until the server restores the previous volume if it does not know when the song ends.
+        var restoreAfter: Int?
 
         func target(from volume: Int?) -> Int? {
             exact ?? volume.map { RadioRemote.clamped($0 + steps) }
@@ -98,8 +115,8 @@ enum RadioRemote {
         Activity<RadioAttributes>.activities.first { $0.activityState == .active || $0.activityState == .stale }
     }
 
-    static func setVolume(_ volume: Int) async throws {
-        try await change { _ in VolumeChange(exact: volume) }
+    static func setVolume(_ volume: Int, restoreAfter: Int? = nil) async throws {
+        try await change { _ in VolumeChange(exact: volume, restoreAfter: restoreAfter) }
     }
 
     static func changeVolume(by steps: Int) async throws {
@@ -107,6 +124,7 @@ enum RadioRemote {
             var change = waiting ?? VolumeChange()
             if let exact = change.exact {
                 change.exact = clamped(exact + steps)
+                change.restoreAfter = nil
             } else {
                 change.steps += steps
             }
@@ -222,7 +240,11 @@ enum RadioRemote {
                     volume = try await server.snapshot().radioState.audioParameters.map { Int($0.volume) }
                 }
                 guard let target = change.target(from: volume) else { throw CancellationError() }
-                var reply = try await server.command("radio/volume", ["volume": target])
+                var reply = if let seconds = change.restoreAfter {
+                    try await server.command("radio/volume/boost", ["volume": target, "restoreAfterSeconds": seconds])
+                } else {
+                    try await server.command("radio/volume", ["volume": target])
+                }
                 volume = target
                 // The radio reports a change shortly after accepting the command.
                 for _ in 0..<8 where waiting == nil && reply.radioState.audioParameters.map({ Int($0.volume) }) != target {
