@@ -131,9 +131,9 @@ These need the Wi-Fi mode and also work without a Live Activity. Open the app on
 - **Controls**: Radio On/Off, Next Favorite, Radio Louder and Radio Quieter. Add them to Control Center,
   the bottom corners of the Lock Screen or the Action button. Louder and Quieter change the volume by two.
 - **Radio Volume 1, 2 and 3**: each sets its own volume, chosen under **Settings → Volume Buttons**. With
-  **Restore Volume Automatically** on, the Raspberry Pi returns to the previous volume when the song ends, or after
-  the chosen time (two minutes by default) when the song or its length is unknown. This needs a server newer than
-  1.4.0. Changing the volume in another way keeps that volume. The station feed can differ from what you hear.
+  **Restore Automatically** on for that button, the Raspberry Pi returns to the previous volume when the song ends, or after
+  the chosen time (two minutes by default) when the song or its length is unknown. This needs server
+  1.5.0 or later. Changing the volume in another way keeps that volume. The station feed can differ from what you hear.
 - **Lock Screen widgets**: Now Playing as the line of text at the top or as the wide widget, and
   round widgets for the volume and the battery of the radio. A power symbol means that the radio is off, or
   that the server cannot find it. A crossed-out antenna means that the connection to the radio failed, and
