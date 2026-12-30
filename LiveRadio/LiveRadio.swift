@@ -15,6 +15,7 @@ struct RadioWidgets: WidgetBundle {
         NextFavoriteControl()
         VolumeUpControl()
         VolumeDownControl()
+        VolumePresetControls().body
     }
 }
 

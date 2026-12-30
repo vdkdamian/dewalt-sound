@@ -36,6 +36,7 @@ struct SettingsView: View {
                     Toggle("Live Activities", isOn: $liveActivities)
                     Text(playback.activityStatus ?? "Show FM and DAB on the Lock Screen and Dynamic Island.")
                         .font(.caption).foregroundStyle(.secondary)
+                    NavigationLink("Volume Buttons") { VolumePresetsView() }
                     #endif
                 }
             }
